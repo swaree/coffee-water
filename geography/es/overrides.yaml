@@ -1,0 +1,11 @@
+# Manual fixes for Localities the automatic matcher cannot place (ADR-0003).
+# Unmatched Localities are listed in each run summary ("unmatched_localities").
+# Give the official entity code (its coordinates then come from OpenStreetMap's ref:ine),
+# or coordinates directly as [lon, lat] when OpenStreetMap has no element for it.
+#
+#   - municipality: "28005"            # INE municipality code
+#     locality: "CENTRO DE INVESTIGACIÓN AGRARIA"   # exactly as the Source writes it
+#     entity_code: "28005000501"       # optional
+#     coordinates: [-3.30, 40.52]      # optional
+#     note: why this fix is right
+[]

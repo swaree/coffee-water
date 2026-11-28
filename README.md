@@ -1,2 +1,70 @@
 # coffee-water
-Tap water parameters database and application to coffee brewing
+
+Tap water parameters database and application to coffee brewing.
+
+Coffee Water collects official drinking-water analyses country by country (Spain first,
+through SINAC) and reads them against published coffee Water Targets (SCAA 2009 first),
+without ever inventing a value. Vocabulary: [GLOSSARY.md](GLOSSARY.md). Decisions:
+[docs/adr/](docs/adr/).
+
+## How it fits together
+
+```
+SINAC ──► pipeline/ (Python) ──► canonical store (SQLite) ──► snapshot.json ──► web/ (static site)
+            Adapter, normalization,     every Report ever seen      schema/snapshot.schema.json
+            Derived Values, Current
+            Report, geocoding, Compliance
+```
+
+- **`pipeline/`** collects offline and exports a static snapshot (ADR-0002). Only
+  `coffee_water/fetch.py` does network I/O: about one request per second, with an
+  identifying User-Agent.
+- **`schema/snapshot.schema.json`** is the only contract between the pipeline and the web
+  app.
+- **`web/`** is a static TypeScript app (D3 chart, MapLibre map) that reads only
+  `data/snapshot.json`. It never contacts a Source.
+- **`targets/`** holds one Water Target file per edition, validated on every run.
+- **`sources/registry.yaml`** lists candidate Sources per country.
+- **`geography/es/overrides.yaml`** fixes Localities the matcher cannot place.
+
+## Pipeline
+
+```sh
+cd pipeline
+python -m venv .venv && .venv/Scripts/pip install -e ".[dev]"   # .venv/bin on macOS/Linux
+pytest                                                           # Seam 1, from saved SINAC pages
+
+coffee-water collect --region 13 --store work/region-13.sqlite --summary work/region-13.json
+coffee-water geography --out work/geography/es && cp ../geography/es/overrides.yaml work/geography/es/
+coffee-water export --store work/region-13.sqlite --collection-summary work/region-13.json \
+  --targets ../targets --geography work/geography --out ../web/public/data --summary work/run-summary.json
+```
+
+`export` writes the snapshot only when it is safe to replace the previous one. It refuses
+after a failed or partial collection, or when the dataset shrinks sharply (exit code 2).
+The run summary lists Reports rejected and why, unmatched Localities, Discrepancies and
+Duplicate Reports.
+
+## Web app
+
+```sh
+cd web
+npm install
+npm run geo          # boundaries for the map (Natural Earth, IGN via es-atlas)
+npm run dev          # needs public/data/snapshot.json (see export above)
+npx playwright install chromium && npm test       # Seam 2, against tests/fixtures/snapshot.json
+```
+
+## Automation
+
+- `.github/workflows/ci.yml` runs both test seams on every push and pull request.
+- `.github/workflows/ingest.yml` runs monthly. It collects SINAC one region at a time,
+  keeps the per-region stores in the `data-store` release, exports, and deploys to GitHub
+  Pages only when the publish checks pass. Pages must be set to "GitHub Actions" in the
+  repository settings.
+
+## Data and attribution
+
+Fuente: SINAC – Ministerio de Sanidad. Locality positions © OpenStreetMap contributors
+(ODbL). Municipal boundaries © Instituto Geográfico Nacional (CC BY 4.0), via es-atlas.
+This project is not affiliated with any Source.

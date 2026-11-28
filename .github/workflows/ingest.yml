@@ -1,0 +1,152 @@
+name: Monthly ingestion and publish
+
+# Collects SINAC region by region into the canonical store, exports a snapshot and, only if
+# it is safe (no failed or partial collection, no sharp drop in size), publishes the site.
+#
+# The canonical store lives as one SQLite file per region in the "data-store" release, so
+# every Report ever seen is kept from one run to the next (ADR-0002). The published
+# snapshot is also kept there, to compare the next one against.
+
+on:
+  schedule:
+    - cron: "0 2 1 * *" # 02:00 UTC on the 1st of every month
+  workflow_dispatch:
+
+permissions:
+  contents: write # read and update the data-store release
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+env:
+  STORE_RELEASE: data-store
+
+jobs:
+  collect:
+    name: Collect region ${{ matrix.region }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 1 # one region at a time: about one request per second to SINAC overall
+      matrix:
+        region: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e pipeline
+      - name: Make sure the store release exists
+        run: gh release view "$STORE_RELEASE" >/dev/null 2>&1 || gh release create "$STORE_RELEASE" --title "Canonical store" --notes "Pipeline state. Do not delete: it holds every Report ever collected." --prerelease
+      - name: Download this region's store
+        run: |
+          mkdir -p work/store work/summary
+          gh release download "$STORE_RELEASE" -p "region-${{ matrix.region }}.sqlite" -D work/store || echo "no store yet for this region"
+      - name: Collect
+        # The deadline stops a long first run cleanly; the next run resumes, since Reports
+        # already stored are skipped.
+        run: >
+          coffee-water collect --region "${{ matrix.region }}"
+          --store "work/store/region-${{ matrix.region }}.sqlite"
+          --summary "work/summary/region-${{ matrix.region }}.json"
+          --deadline 19000
+      - name: Save this region's store
+        if: always() && hashFiles(format('work/store/region-{0}.sqlite', matrix.region)) != ''
+        run: gh release upload "$STORE_RELEASE" "work/store/region-${{ matrix.region }}.sqlite" --clobber
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: summary-${{ matrix.region }}
+          path: work/summary/
+          retention-days: 90
+
+  publish:
+    name: Export and publish
+    needs: collect
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: pip install -e pipeline
+      - name: Download stores and the last published snapshot
+        run: |
+          mkdir -p work/store work/published
+          gh release download "$STORE_RELEASE" -p "region-*.sqlite" -D work/store
+          gh release download "$STORE_RELEASE" -p "snapshot.json" -D work/published || echo "nothing published yet"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: summary-*
+          path: work/summary
+          merge-multiple: true
+      - name: Stop unless every region reported
+        # A region job that crashed leaves no summary: the collection is then partial.
+        run: |
+          found=$(ls work/summary/*.json 2>/dev/null | wc -l)
+          if [ "$found" -ne 19 ]; then
+            echo "::error::Only $found of 19 region summaries: the collection is partial, nothing is published."
+            exit 1
+          fi
+      - name: Reference geography (INE entities, OpenStreetMap ref:ine)
+        run: |
+          coffee-water geography --out work/geography/es
+          cp geography/es/overrides.yaml work/geography/es/
+      - name: Export
+        id: export
+        run: |
+          args=()
+          for s in work/store/*.sqlite; do args+=(--store "$s"); done
+          for s in work/summary/*.json; do args+=(--collection-summary "$s"); done
+          set +e
+          coffee-water export "${args[@]}" --targets targets --geography work/geography \
+            --out work/published --summary work/run-summary.json
+          code=$?
+          set -e
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: run-summary
+          path: work/run-summary.json
+          retention-days: 365
+      - name: Stop when the snapshot is not safe to publish
+        if: steps.export.outputs.exit != '0'
+        run: |
+          echo "::error::Snapshot not published: $(python -c "import json;print(json.load(open('work/run-summary.json'))['publish_decision'])")"
+          exit 1
+      - name: Keep the published snapshot
+        run: gh release upload "$STORE_RELEASE" work/published/snapshot.json --clobber
+      - name: Build the site
+        working-directory: web
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+        run: |
+          npm ci
+          mkdir -p public/data
+          cp ../work/published/snapshot.json public/data/snapshot.json
+          npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

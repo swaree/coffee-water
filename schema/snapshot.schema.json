@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/swaree/coffee-water/schema/snapshot.schema.json",
+  "title": "Coffee Water snapshot",
+  "description": "The only contract between the ingestion pipeline and the web app (ADR-0002). Hardness and alkalinity in ppm as CaCO3, ions in mg/L of the ion.",
+  "type": "object",
+  "required": ["format", "version", "generated_at", "sources", "quantities", "targets", "municipalities", "networks"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "coffee-water-snapshot" },
+    "version": { "const": 1 },
+    "generated_at": { "type": "string" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "country", "name", "url", "attribution"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "name": { "type": "string" },
+          "url": { "type": "string" },
+          "attribution": { "type": "string" }
+        }
+      }
+    },
+    "quantities": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["unit"],
+        "properties": { "unit": { "type": "string" } }
+      }
+    },
+    "targets": { "type": "array", "items": { "$ref": "#/$defs/target" } },
+    "municipalities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "country", "name", "geometry", "networks", "main_network"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string" },
+          "country": { "type": "string" },
+          "name": { "type": "string" },
+          "geometry": { "type": "string", "description": "<country>:<official code>, the key into the reference boundary file" },
+          "networks": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "main_network": { "type": "string", "description": "The network serving the largest share of the census population" }
+        }
+      }
+    },
+    "networks": { "type": "array", "items": { "$ref": "#/$defs/network" } }
+  },
+  "$defs": {
+    "number_or_null": { "type": ["number", "null"] },
+    "target": {
+      "type": "object",
+      "required": ["id", "name", "edition", "citations", "limits", "target_values", "excluded"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "edition": { "type": "string" },
+        "citations": { "type": "array", "minItems": 1 },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["quantity", "min", "max", "as_stated"],
+            "properties": {
+              "quantity": { "type": "string" },
+              "min": { "type": "number" },
+              "max": { "type": "number" },
+              "ideal": { "type": "number" },
+              "as_stated": { "type": "string" },
+              "interpretation": { "type": "object" }
+            }
+          }
+        },
+        "target_values": { "type": "array" },
+        "excluded": { "type": "array" }
+      }
+    },
+    "network": {
+      "type": "object",
+      "required": [
+        "id", "source", "source_ref", "name", "country", "municipality", "other_municipalities", "localities",
+        "census_population", "report_count", "current_report", "no_current_report_reason", "has_secondary", "latest", "compliance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "source": { "type": "string" },
+        "source_ref": { "type": "string" },
+        "name": { "type": "string" },
+        "country": { "type": "string" },
+        "municipality": { "$ref": "#/$defs/place" },
+        "other_municipalities": { "type": "array", "items": { "$ref": "#/$defs/place" } },
+        "localities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "entity_code", "coordinates", "census_population", "population_share"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "entity_code": { "type": ["string", "null"] },
+              "coordinates": {
+                "oneOf": [
+                  { "type": "null" },
+                  { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+                ]
+              },
+              "census_population": { "type": ["integer", "null"] },
+              "population_share": { "$ref": "#/$defs/number_or_null" }
+            }
+          }
+        },
+        "census_population": { "type": "integer" },
+        "report_count": { "type": "integer" },
+        "current_report": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/report" }] },
+        "no_current_report_reason": { "enum": [null, "no_reports", "missing_essential"] },
+        "has_secondary": { "type": "boolean" },
+        "latest": {
+          "type": "object",
+          "description": "Latest Report containing each quantity, for single-quantity colour maps only",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["value", "report_id", "sampled_at", "url"],
+            "properties": {
+              "value": { "type": "number" },
+              "report_id": { "type": "string" },
+              "sampled_at": { "type": "string" },
+              "url": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "compliance": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["status", "limits", "target_values"],
+            "properties": {
+              "status": { "enum": ["compliant", "partially_compliant", "non_compliant"] },
+              "limits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["quantity", "status", "value", "min", "max"],
+                  "properties": {
+                    "quantity": { "type": "string" },
+                    "status": { "enum": ["pass", "fail", "unknown"] },
+                    "value": { "$ref": "#/$defs/number_or_null" },
+                    "min": { "type": "number" },
+                    "max": { "type": "number" }
+                  }
+                }
+              },
+              "target_values": { "type": "array" }
+            }
+          }
+        }
+      }
+    },
+    "place": {
+      "type": "object",
+      "required": ["code", "name"],
+      "additionalProperties": false,
+      "properties": { "code": { "type": "string" }, "name": { "type": "string" } }
+    },
+    "report": {
+      "type": "object",
+      "required": ["id", "source", "sampled_at", "sampling_point", "supply_zone", "laboratories", "provenance", "measurements", "derived", "discrepancies"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "source": { "type": "string" },
+        "sampled_at": { "type": "string" },
+        "sampling_point": { "type": ["string", "null"] },
+        "supply_zone": { "type": ["string", "null"] },
+        "laboratories": { "type": "array", "items": { "type": "string" } },
+        "provenance": {
+          "type": "object",
+          "required": ["source", "url", "document_id", "retrieved_at"],
+          "additionalProperties": false,
+          "properties": {
+            "source": { "type": "string" },
+            "url": { "type": "string" },
+            "document_id": { "type": "string" },
+            "retrieved_at": { "type": "string" }
+          }
+        },
+        "measurements": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["value", "unit", "status", "original"],
+            "additionalProperties": false,
+            "properties": {
+              "value": { "$ref": "#/$defs/number_or_null" },
+              "unit": { "type": "string" },
+              "status": { "enum": ["quantified", "not_quantified"] },
+              "original": {
+                "type": "object",
+                "required": ["name", "value", "unit"],
+                "properties": { "name": { "type": "string" }, "value": { "type": "string" }, "unit": { "type": "string" } }
+              }
+            }
+          }
+        },
+        "derived": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["value", "unit", "formula", "inputs"],
+            "additionalProperties": false,
+            "properties": {
+              "value": { "type": "number" },
+              "unit": { "type": "string" },
+              "formula": { "type": "string" },
+              "inputs": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "discrepancies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["quantity", "derived", "published", "published_parameter", "relative_difference"]
+          }
+        }
+      }
+    }
+  }
+}

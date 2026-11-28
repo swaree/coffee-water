@@ -1,0 +1,33 @@
+{
+  "name": "coffee-water-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "geo": "node scripts/build-geo.mjs",
+    "dev": "vite",
+    "build": "npm run geo && tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "5.3.0",
+    "@fontsource/bricolage-grotesque": "5.3.0",
+    "d3": "7.9.2",
+    "maplibre-gl": "6.20.0",
+    "topojson-client": "3.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/d3": "7.4.3",
+    "@types/geojson": "7946.0.16",
+    "@types/node": "22.15.30",
+    "@types/topojson-client": "3.1.5",
+    "ajv": "8.20.0",
+    "es-atlas": "0.6.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "world-atlas": "2.0.2"
+  }
+}

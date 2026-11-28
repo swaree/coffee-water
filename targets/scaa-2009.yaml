@@ -1,0 +1,67 @@
+# Water Target: one edition of a published coffee-water recommendation.
+# One file per edition; a later edition gets its own file, never an edit of this one.
+#
+# Quantities: general_hardness, calcium_hardness, magnesium_hardness, alkalinity
+#             (all ppm as CaCO3), tds, calcium, magnesium, sodium, potassium,
+#             bicarbonate, sulphate, chloride (mg/L of the ion), ph, conductivity (µS/cm).
+#
+# limits:        a range; counts towards Compliance. Limits on general_hardness and
+#                alkalinity are also drawn as the target's area on the chart.
+# target_values: a value without a range; shown for reference, never judged.
+# as_stated:     the original's wording, kept apart from the numbers we store.
+# interpretation: set when a number is ours rather than the original's.
+
+id: scaa-2009
+name: SCAA Water Quality Standard
+edition: 2009
+
+citations:
+  - role: primary
+    text: "Specialty Coffee Association of America (SCAA). Water quality standard for coffee brewing. 2009."
+    url: null
+    verified: false # primary document not yet seen; numbers taken via the secondary citation
+  - role: secondary
+    text: "Wellinger, M., Smrke, S., & Yeretzian, C. (2017). Water for coffee extraction. In The Craft and Science of Coffee. Academic Press."
+    doi: 10.1016/B978-0-12-803520-7.00016-5
+
+limits:
+  - quantity: general_hardness
+    min: 17
+    max: 85
+    ideal: 68
+    as_stated: "Calcium hardness 17–85 ppm, ideally 68 ppm"
+
+  - quantity: alkalinity
+    min: 30
+    max: 50
+    ideal: 40
+    as_stated: "Total alkalinity at or around 40 ppm"
+    interpretation:
+      fields: [min, max]
+      reason: "The original gives no range; ±10 ppm is the project's reading of 'at or around'."
+
+  - quantity: tds
+    min: 75
+    max: 250
+    ideal: 150
+    as_stated: "TDS 75–250 ppm, ideally 150 ppm"
+
+  - quantity: ph
+    min: 6.5
+    max: 7.5
+    ideal: 7.0
+    as_stated: "pH 6.5–7.5, ideally 7"
+
+target_values:
+  - quantity: sodium
+    value: 10
+    as_stated: "Sodium at or around 10 ppm"
+    note: "Sodium only becomes perceptible above about 250 mg/L (Pohling, 2015, via Wellinger et al. 2017), so this is not judged."
+
+excluded:
+  - what: "Total chlorine: 0"
+    reason: >-
+      Refers to residual chlorine (chlorine gas, hypochlorite) used as disinfectant, not chloride
+      (Wellinger et al. 2017). Residual chlorine is required in Spanish distribution networks and
+      is removed at home by an activated-carbon filter, so judging it would fail every network.
+      Chloride is not restricted by this standard.

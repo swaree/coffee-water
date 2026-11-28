@@ -1,0 +1,5222 @@
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es-ES" xml:lang="es-ES">
+<head>		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+	<!--  <meta http-equiv="X-UA-Compatible" content="IE=8" />-->
+	
+<title>
+SINAC - Sistema de Informacion Nacional de Aguas de Consumo
+</title>	<link rel="stylesheet" href="/CiudadanoWeb/estatico/css/sinacV2.css" type="text/css"/>
+<!--[if IE 6]>
+<link rel="stylesheet" href="/CiudadanoWeb/estatico/css/sinacV2_explorer_6.css" type="text/css"/>
+<![endif]-->
+<!--[if IE 7]>
+<link rel="stylesheet" href="/CiudadanoWeb/estatico/css/sinacV2_ie8.css" type="text/css"/>
+<![endif]-->
+<!--[if IE 8]>
+<link rel="stylesheet" href="/CiudadanoWeb/estatico/css/sinacV2_ie8.css" type="text/css"/>
+<![endif]-->	<script type="text/javascript"
+	src="/CiudadanoWeb/estatico/js/ajaxJQuery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript"
+	src="/CiudadanoWeb/estatico/js/informacionDetalleRed/detalleRed.js"></script>
+
+
+	
+</head>
+
+<body>
+<!-- <div id="contenedorOUT">-->
+<div id="contenedor">
+
+	
+
+<div id="cabeceraU">
+	
+	<div id="logoBloque">
+	<h1>
+		<a href='http://www.sanidad.gob.es/' target='_blank' >
+			<img src="../../SinacV2/estatico/images/logoministerio.gif" alt="Ministerio de Sanidad"/>
+		</a>
+	</h1>	
+	</div><!-- logoBloque -->
+	
+
+	<div id="idiomasTituloWebBloque">	
+
+		<div id="tituloWeb">
+		<h1>
+				<a title='Página de inicio de SINAC' href="/CiudadanoWeb/ciudadano/inicioCiudadanoAction.do">
+				<img 
+				src='/CiudadanoWeb/estatico/images/sinac2.png' 
+				alt='Sistema de Información Nacional de Aguas de Consumo'
+				/>
+				</a>
+				<img src='/CiudadanoWeb/estatico/images/tituloweb_OPT2.png' alt='Sistema de Información Nacional de Aguas de Consumo'/>
+				
+		</h1>	
+		
+	
+			
+		</div><!-- tituloWeb -->
+		
+		
+			<div id="idiomasHorizontal">
+		<!--
+		<a href="javascript: void(0);" hreflang="es_ES" xml:lang="es_ES" lang="es_ES">
+					Bienvenidos
+	    -->
+					<!--<img src="/sinac/images/cataluna.gif" alt="Bienvenidos"/>-->
+		<!--
+					</a>	
+		&nbsp;|&nbsp;
+		<a href="javascript: void(0);" hreflang="ca_ES" xml:lang="ca_ES" lang="ca_ES">
+					Benvinguts
+		-->					
+					<!--<img src="/sinac/images/cataluna.gif" alt="Benvinguts"/>-->
+		<!--
+					</a>
+		&nbsp;|&nbsp;
+		<a href="javascript: void(0);" hreflang="eu_ES" xml:lang="eu_ES" lang="eu_ES">
+					OngiEtorri
+		-->
+					<!--<img src="/sinac/images/paisvasco.gif" alt="OngiEtorri"/>-->
+		<!--
+					</a>
+		&nbsp;|&nbsp;
+		<a href="javascript: void(0);" hreflang="gl_ES" xml:lang="gl_ES" lang="gl_ES">
+					Benvidos
+		-->
+					<!--<img src="/sinac/images/galicia.gif" alt="Benvidos"/>-->
+		<!--					
+					</a>
+		-->
+		</div><!-- idiomas -->
+		
+		
+		
+	</div><!-- idiomasTituloWebBloque -->	
+
+		
+
+</div> <!-- fin cabecera -->
+
+
+	
+
+<ul id="bloqueMigasU">
+	<li class="historico"><a
+		href="/CiudadanoWeb/ciudadano/inicioCiudadanoAction.do">Inicio</a> ></li>
+	<li class="historico"><a
+		href="/CiudadanoWeb/ciudadano/informacionAbastecimientoActionDetalleRed.do">Información de un Abastecimiento</a>
+	</li>
+	<a href="/CiudadanoWeb/ciudadano/ayuda.do"
+		id="ayudaFormSolZA"><img alt="Muestra la ayuda"
+		src="../../SinacV2/estatico/images/iconoRojo2.gif" width="23"
+		height="23" /></a>
+</ul>
+
+	<div id="contenedorINNER">
+	<div id="contenido">
+		<div id="contenidoBody">
+			
+
+
+
+
+
+
+<div id="bloqueContenidoSmallRight">
+	<form name="informacionAbastecimientoActionForm" method="post" action="/CiudadanoWeb/ciudadano/informacionAbastecimientoActionDetalleRed.do" onsubmit="return validateInformacionAbastecimientoActionForm(this);">	<input type="hidden" name="codMunicipio" value="8019" id="codMunicipio">	<input type="hidden" name="codProvincia" value="8" id="codProvincia">	<input type="hidden" name="idBoletin" value="" id="idBoletin">	<input type="hidden" name="idRed" value="57" id="idRed">	<input type="hidden" name="denProvincia" value="" id="denProvincia">	<input type="hidden" name="denComunidad" value="" id="denComunidad">	<input type="hidden" name="denMunicipio" value="BARCELONA" id="denMunicipio">	<input type="hidden" name="denRed" value="BARCELONA (ZONA B)" id="denRed">	<input type="hidden" name="provinciaMapa" value="" id="provinciaMapa">
+
+		<div id="contenidoRedes">
+			<legend> &gt; 	&gt; BARCELONA &gt; BARCELONA (ZONA B)</legend>
+
+			<div id="pestanas">
+				<ul class="tabs">
+					<li id="PestaniaCaracteristicasAbastecimiento" class="activa">
+						<a href="javascript:void(0);">Características del abastecimiento</a>
+					</li>
+					<li id="PestaniaCalidadAgua"><a href="javascript:void(0);">Calidad del Agua</a></li>
+				</ul>
+			</div>
+
+			<div class="bloqueContenidoCampos">
+				<div id="contenidoPestaniaCaracteristicas">
+
+
+
+
+
+
+
+<div id="bloqueContenidoCamposU">
+	<div class="bloqueTabla">
+		<fieldset class="bloqueFieldsetU">
+			<legend>Red</legend>
+			<div id="bloqueTablaListado_red" class="bloqueTablaListado">
+				<div id="bloqueTabla_red" class="bloqueTabla">
+					<table>
+					<caption></caption>
+					<th colspan="2" id="caracteristicasAgua"></th>
+						<tr>
+							<td style="width: 30%">Gestor</td>	<td>AIGÜES DE BARCELONA, EMPRESA METROPOLITANA DE GESTIÓ DEL CICLE INTEGRAL DE L&#039;AIGUA S.A.</td>	</tr>	<tr>	<td>Responsable</td>	<td>AYUNTAMIENTO DE	BARCELONA</td>	</tr>	<tr>	<td>Localidades abastecidas</td>	<td>	BARCELONA                                                            1	<br />	</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</fieldset>
+	</div>
+	<div class="margin_bottom_10">&nbsp;</div>
+	<fieldset class="bloqueFieldsetU">
+		<legend>
+			Suministro	</legend>		
+			<div id="bloqueTablaListado_red" class="bloqueTablaListado">
+				<div id="bloqueTabla_red" class="bloqueTabla">
+					<div class="datosAjax">
+						
+<table id="row2" class="tablaCss">
+<thead>
+<tr>
+<th>Localidad</th>
+<th>Población censada abastecida</th>
+<th>% Población censada abastecida</th></tr></thead>
+<tbody>
+<tr class="celdaImPar">
+<td class="negrita">BARCELONA                                                            1</td>
+<td class="negrita">71.325</td>
+<td class="negrita">10</td></tr></tbody></table>
+						<table>
+						<caption></caption>
+							<tr>
+								<th id="dotacion">DOTACION</th>	<td></td><td>200 L/Hab/día</td>	</tr>	</table>	</div>	</div>	</div>	
+	</fieldset>
+	<div class="margin_bottom_10">&nbsp;</div>
+	<fieldset class="bloqueFieldsetU">
+		<legend>
+			Origen del Agua	</legend>		
+			<div class="bloqueLinea">
+				<div class="bloqueCampo campoSinLabel">
+					<label class="literalMsg">Río/Embalse/Canal (1)</label>	</div>	</div>	
+			<div class="bloqueLinea">
+				<div class="bloqueCampo campoSinLabel">
+					<label class="literalMsg">Pozo Entubado (29)</label>	</div>	</div>	
+	</fieldset>
+	<div class="margin_bottom_10">&nbsp;</div>
+	<fieldset class="bloqueFieldsetU">
+		<legend>
+			Tratamiento de potabilización	</legend>		
+			<div id="bloqueTablaListado_trat" class="bloqueTablaListado">
+				<div id="bloqueTabla_trat" class="bloqueTabla">
+					<div class="datosAjax">
+						
+<table id="row2" class="tablaCss">
+<thead>
+<tr>
+<th>Tratamiento</th>
+<th>Procesos Unitarios</th></tr></thead>
+<tbody>
+<tr class="celdaImPar">
+<td>TRATAMIENTO - 1</td>
+<td>		Desbaste	<br />		Preoxidacion	<br />		Preoxidacion - Con derivados del cloro	<br />		Coagulación / floculación	<br />		Filtración con lecho filtrante	<br />		Ozonización	<br />		Adsorción	<br />		Filtración con membrana - Ultrafiltración	<br />		Filtración con membrana - Ósmosis inversa	<br />		Desinfección	<br />		</td></tr>
+<tr class="celdaParU">
+<td>TRATAMIENTO - 2</td>
+<td>		Aireación - Stripping	<br />		Desinfección	<br />		</td></tr></tbody></table>	</div>	</div>	</div>	
+	</fieldset>
+	<div class="margin_bottom_10">&nbsp;</div>
+	<fieldset class="bloqueFieldsetU">
+		<legend>
+			Características del agua	</legend>		
+			<fieldset class="bloqueValores">
+			<legend></legend>
+				<div id="bloqueTablaListadoPar_indi" class="bloqueTablaListado">
+					<div id="bloqueTabla_indi" class="bloqueTabla">
+						<div class="datosAjax">
+							
+<table id="rowIndic" class="tablaCss">
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Valor cuantificado</th>
+<th>Unidad</th>
+<th>Fecha</th>
+<th>Laboratorio</th></tr></thead>
+<tbody>
+<tr class="celdaImPar">
+<td>Calcio</td>
+<td>108</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>Dureza Total (CaCO3)</td>
+<td>427</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>Magnesio</td>
+<td>38</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>Potasio</td>
+<td>21</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr></tbody></table>	</div>	</div>	</div>	</fieldset>	
+	</fieldset>
+	<div class="margin_bottom_10">&nbsp;</div>
+	<fieldset class="bloqueFieldsetU">
+		<legend>
+			Contenido de la factura del agua
+		</legend>
+		<div id="bloqueTablaListado_red" class="bloqueTablaListado">
+			<div id="bloqueTabla_red" class="bloqueTabla">
+				<table>
+				<caption></caption>
+					<tr>
+						<th colspan="2" style="text-align: center" id="generales">Contenidos generales</th>
+
+					</tr>
+					<tr>
+						
+						<td class="negrita" style="width: 8%">Consumo (en metros cúbicos):</td>	<td >30.648</td>
+					</tr>
+				</table>
+				<div class="margin_bottom_10">&nbsp;</div>
+				<table>
+				<caption></caption>
+					<tr>
+						<th colspan="2" style="text-align: center" id="especificos">Contenidos específicos</th>
+
+					</tr>
+					<tr>
+						<td style="width: 5%" class="negrita">Consumo:</td>	<td >NO</td>
+						
+					</tr>
+					<tr>
+						<td style="width: 5%" class="negrita">Aducción:</td>	<td >NO</td>
+						
+					</tr>
+					<tr>
+						<td style="width: 5%" class="negrita">Distribución:</td>	<td>NO</td>
+						
+					</tr>
+					<tr>
+						
+						<td style="width: 5%" class="negrita">Alcantarillado:</td>	<td>NO</td>
+					</tr>
+					<tr>
+						<td class="negrita" style="width: 5%">Depuración:</td>	<td >NO</td>
+						
+					</tr>
+				</table>
+				<div class="margin_bottom_10">&nbsp;</div>
+				<table>
+				<caption></caption>
+					<tr>
+						<th style="text-align: center" id="otrosConceptos" >Otros conceptos</th>	</tr>	<tr>	<td></td>
+					</tr>
+				</table>
+				<div class="margin_bottom_10">&nbsp;</div>
+				<table>
+				<caption></caption>
+					<tr>
+						<th colspan="2" style="text-align: center" id="tipoFactura" >Tipo de factura</th>
+
+					</tr>
+					<tr>
+						<td colspan="2"></td>
+					</tr>
+					<tr>
+						<td style="width: 5%" class="negrita">Emisor de la factura:</td>	<td>AIGÜES DE BARCELONA</td>
+					</tr>
+					<tr>
+						<td style="width: 5%" class="negrita">Bonificaciones sociales:</td>	<td></td>
+					</tr>
+				</table>
+				<div class="margin_bottom_10">&nbsp;</div>
+				<table>
+				<caption></caption>
+					<tr>
+						<th colspan="4" style="text-align: center" id="comparativa">Información comparativa</th>
+
+					</tr>
+					<tr>
+						<td class="negrita" style="width: 5%">Euros/metro cúbico:</td>	<td>0,8</td>
+						
+						<td class="negrita" style="width: 5%">Euros/litro:</td>	<td>0,01</td>	</tr>	</table>	</div>	</div>	</fieldset>
+</div>
+</div>
+				<div id="contenidoPestaniaCalidad" style="display: none;">
+
+
+
+
+
+
+
+<div id="bloqueContenidoCamposU">
+	<div class="bloqueTabla">
+
+		<div id="bloqueTablaListado_red" class="bloqueTablaListado">
+			<div id="bloqueTabla_red" class="bloqueTabla">
+				<table>
+				<caption></caption>
+				<th colspan="2" id="calidadAguaTabla"></th>
+					<tr>
+						<td style="width: 25%"><legend><br>Recomendación<br></legend></td>	<td><legend><br><br></legend></td>
+					</tr>
+					<tr>	
+						<!-- INCIDENCIAS MANUALES -->
+						<fieldset class="bloqueFieldsetSubseccion">
+						
+						
+						</fieldset>
+					</tr>
+					<tr>
+						<td colspan="2"><legend>Boletines notificados</legend></td>
+					</tr>
+					<tr>
+						<td colspan="2">
+							<fieldset class="bloqueFieldsetU">
+								<legend>
+									Análisis de control (10 últimos)	</legend>		
+									<fieldset class="bloqueValores">
+									<legend></legend>
+										<div id="bloqueTablaListadoParam" class="bloqueTablaListado">
+											<div id="bloqueTabla" class="bloqueTabla">
+												<div class="datosAjax">
+													<table id="rowIndic" class="tablaCss">
+													<caption></caption>
+														<thead>
+															<tr>
+																<th id="fechaTomaControl">Fecha de toma</th>
+																<th id="calificacionControl">Fecha de toma</th>
+																<th id="detalleControl">Ver detalle</th>
+																<th id="descargaControl">Descarga</th>	</tr>	</thead>	<tbody>			
+																		<tr class="celdaImPar">
+																				<td>11/11/2026 08:05</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(19083148)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(19083148)">descargar</a></td>	</tr>				
+																		<tr class="celdaParU">
+																			<td>04/11/2026 11:03</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(19042149)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(19042149)">descargar</a></td>	</tr>			
+																		<tr class="celdaImPar">
+																				<td>04/11/2026 10:33</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(19042147)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(19042147)">descargar</a></td>	</tr>				
+																		<tr class="celdaParU">
+																			<td>04/11/2026 08:37</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(19042131)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(19042131)">descargar</a></td>	</tr>			
+																		<tr class="celdaImPar">
+																				<td>02/11/2026 12:13</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(19042112)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(19042112)">descargar</a></td>	</tr>				
+																		<tr class="celdaParU">
+																			<td>02/11/2026 11:54</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(19042110)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(19042110)">descargar</a></td>	</tr>			
+																		<tr class="celdaImPar">
+																				<td>30/10/2026 09:28</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(19042102)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(19042102)">descargar</a></td>	</tr>				
+																		<tr class="celdaParU">
+																			<td>28/10/2026 13:26</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(19010693)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(19010693)">descargar</a></td>	</tr>			
+																		<tr class="celdaImPar">
+																				<td>23/10/2026 11:00</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(19010655)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(19010655)">descargar</a></td>	</tr>				
+																		<tr class="celdaParU">
+																			<td>21/10/2026 12:53</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(18970409)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(18970409)">descargar</a></td>	</tr>		</tbody>	</table>	</div>	</div>	</div>	</fieldset>	
+							</fieldset>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="2">
+							<fieldset class="bloqueFieldsetU">
+								<legend>
+									Análisis de completo (10 últimos)	</legend>		
+									<fieldset class="bloqueValores">
+									<legend></legend>
+										<div id="bloqueTablaListadoParam" class="bloqueTablaListado">
+											<div id="bloqueTabla" class="bloqueTabla">
+												<div class="datosAjax">
+													<table id="rowIndic" class="tablaCss">
+													<caption></caption>
+														<thead>
+															<tr>
+																<th id="fechaTomaCompleto">Fecha de toma</th>
+																<th id="calificacionCompleto">Fecha de toma</th>
+																<th id="detalleCCompleto">Ver detalle</th>
+																<th id="descargaCompleto">Descarga</th>	</tr>	</thead>	<tbody>			>
+																		<tr class="celdaImPar">
+																				<td>19/10/2026 12:36</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(19083036)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(19083036)">descargar</a></td>	</tr>				
+																		<tr class="celdaParU">
+																			<td>20/07/2026 11:10</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(18713446)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(18713446)">descargar</a></td>	</tr>			>
+																		<tr class="celdaImPar">
+																				<td>18/05/2026 12:23</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(18309286)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(18309286)">descargar</a></td>	</tr>				
+																		<tr class="celdaParU">
+																			<td>20/04/2026 13:30</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(18189276)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(18189276)">descargar</a></td>	</tr>			>
+																		<tr class="celdaImPar">
+																				<td>16/02/2026 07:32</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(17867956)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(17867956)">descargar</a></td>	</tr>				
+																		<tr class="celdaParU">
+																			<td>20/10/2025 11:29</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(17138387)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(17138387)">descargar</a></td>	</tr>			>
+																		<tr class="celdaImPar">
+																				<td>21/07/2025 08:10</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(16719547)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(16719547)">descargar</a></td>	</tr>				
+																		<tr class="celdaParU">
+																			<td>20/05/2025 13:30</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(16447853)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(16447853)">descargar</a></td>	</tr>			>
+																		<tr class="celdaImPar">
+																				<td>22/04/2025 10:36</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(16335303)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(16335303)">descargar</a></td>	</tr>				
+																		<tr class="celdaParU">
+																			<td>17/02/2025 12:43</td>	<td>AGUA APTA PARA EL CONSUMO</td>
+																<td><a
+																	href="javascript:verDetalle(15995089)">ver</a></td>
+																<td><a
+																	href="javascript:descargaBoletin(15995089)">descargar</a></td>	</tr>		</tbody>	</table>	</div>	</div>	</div>	</fieldset>	
+							</fieldset>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="2">
+							<fieldset class="bloqueFieldsetU">
+								<legend>
+									Análisis de radiactividad (5 últimos)	</legend>	
+									<div class="literalMsgFieldset sangria20">
+										Sin notificar	</div>		
+							</fieldset>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="2">
+							<fieldset class="bloqueFieldsetU">
+								<legend>
+									Análisis de Vigilancia Sanitaria ( último)	</legend>	
+									<div class="literalMsgFieldset sangria20">
+										Sin notificar	</div>		
+							</fieldset>
+						</td>
+					</tr>
+					<tr>
+					<td colspan="2">
+					
+	<fieldset class="bloqueFieldsetU">
+		<legend>
+			Últimos valor notificado de los parámetros de la legislación vigente	</legend>		
+			<fieldset class="bloqueValores">
+			<legend></legend>
+				<div id="bloqueTablaListadoPar_indi" class="bloqueTablaListado">
+					<div id="bloqueTabla_indi" class="bloqueTabla">
+						<div class="datosAjax">
+							
+<table id="rowIndic" class="tablaCss">
+<thead>
+<tr>
+<th>Código</th>
+<th>Parámetro</th>
+<th>Valor cuantificado</th>
+<th>Unidad</th>
+<th>Fecha</th>
+<th>Laboratorio</th></tr></thead>
+<tbody>
+<tr class="celdaImPar">
+<td>001</td>
+<td>Escherichia coli</td>
+<td>0</td>
+<td>UFC/100 ml</td>
+<td>14/11/2026 11:46</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>002</td>
+<td>Enterococo</td>
+<td>0</td>
+<td>NMP/100ml</td>
+<td>11/11/2026 08:05</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>003</td>
+<td>Clostridium perfringens (incluidas las esporas)</td>
+<td>0</td>
+<td>UFC/100 ml</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>004</td>
+<td>Legionella spp</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>005</td>
+<td>Acrilamida (CAS 79-06-01)</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>006</td>
+<td>Antimonio</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>007</td>
+<td>Arsénico</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>008</td>
+<td>Benceno (CAS 71-43-2)</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>009</td>
+<td>Benzo(a)pireno (CAS 50-32-8)</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>010</td>
+<td>Bisfenol a (CAS 80-05-7)</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>011</td>
+<td>Boro</td>
+<td>0.1</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>012</td>
+<td>Bromato</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>013</td>
+<td>Cadmio</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>014</td>
+<td>Cianuro total</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>015</td>
+<td>Clorato</td>
+<td>0</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>016</td>
+<td>Clorito</td>
+<td>0</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>017</td>
+<td>Cloruro de Vinilo (CAS 75-01-4)</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>018</td>
+<td>Cobre</td>
+<td>0</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>019</td>
+<td>Cromo total</td>
+<td>1</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>020</td>
+<td>1,2-Dicloroetano (CAS 107-06-2)</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>021</td>
+<td>Epiclorhidrina (CAS 106-89-8)</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>022</td>
+<td>Fluoruro</td>
+<td>0</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>023</td>
+<td>Mercurio</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>024</td>
+<td>Microcistina LR</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>025</td>
+<td>Níquel</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>026</td>
+<td>Nitrato</td>
+<td>7</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>027</td>
+<td>Nitritos</td>
+<td>0</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>029</td>
+<td>Plomo</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>030</td>
+<td>Selenio</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>031</td>
+<td>Uranio</td>
+<td>1</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>032</td>
+<td>Suma 5 AHAs</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>032,1</td>
+<td>Ácido monocloroacético CAS 79-11-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>032,2</td>
+<td>Ácido dicloroacético CAS 79-43-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>032,3</td>
+<td>Ácido tricloroacético CAS 76-03-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>032,4</td>
+<td>Ácido monobromoacético CAS 79-08-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>032,5</td>
+<td>Ácido dibromoacético CAS 631-64-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>033</td>
+<td>Suma 4 Hidrocarburos Policíclicos Aromáticos (HPA)</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>033,1</td>
+<td>Benzo(b)fluoranteno CAS 205-99-2</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>033,2</td>
+<td>Benzo(ghi)perileno CAS 191-24-2</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>033,3</td>
+<td>Benzo(k)fluoranteno CAS 207-08-9</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>033,4</td>
+<td>Indeno(1,2,3-cd)pireno CAS 193-39-5</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>034</td>
+<td>Suma 20 PFAs</td>
+<td>0.03</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>034,1</td>
+<td>Ácido perfluorooctanoico PFOA CAS 335-67-1 </td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>034,10</td>
+<td>Ácido perfluorododecanoico (PFDoDA) CAS: 307-55-1</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>034,11</td>
+<td>Ácido perfluoroheptano sulfónico (PFHpS) CAS: 375-92-8</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>034,12</td>
+<td>Ácido perfluoroheptanoico (PFHpA) CAS: 375-85-9</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>034,13</td>
+<td>Ácido perfluorohexanoico (PFHxA) CAS: 307-24-4</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>034,14</td>
+<td>Ácido perfluorononanosulfónico (PFNS) CAS: 68259-12-1</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>034,15</td>
+<td>Ácido perfluoropentanosulfónico (PFPeS) CAS: 2706-91-4</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>034,16</td>
+<td>Ácido perfluoropentanoico (PFPeA) CAS: 2706-90-3</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>034,17</td>
+<td>Ácido perfluorotridecano sulfónico (PFTris) CAS: -</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>034,18</td>
+<td>Ácido perfluorotridecanoico (PFTrDA) CAS: 72629-94-8</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>034,19</td>
+<td>Ácido perfluoroundecano sulfónico (PFUnS) CAS: 749786-16-1</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>034,2</td>
+<td>Ácido perfluorooctanosulfónico PFOS CAS 1763-23-1</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>034,20</td>
+<td>Ácido perfluoroundecanoico (PFUnDA) CAS: 2058-94-8</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>034,3</td>
+<td>Ácido perfluorononanoico PFNA CAS 375-95-1</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>034,4</td>
+<td>Ácido perfluorohexanosulfónico (PFHxS) CAS: 355-46-4 </td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>034,5</td>
+<td>Ácido perfluorobutanosulfónico (PFBS) CAS: 375-73-5</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>034,6</td>
+<td>Ácido perfluorobutanoico (PFBA) CAS: 375-22-4</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>034,8</td>
+<td>Ácido perfluorodecanoico (PFDA) CAS: 335-76-2</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>034,9</td>
+<td>Ácido perfluorododecano sulfónico (PFDoS) CAS: 79780-39-5</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>035</td>
+<td>Suma total Plaguicidas</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>036</td>
+<td>Suma 2 Tricloroeteno + Tetracloroeteno</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>036,1</td>
+<td>Tricloroeteno CAS 79-01-6</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>036,2</td>
+<td>Tetracloroeteno CAS 127-18-4</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>037</td>
+<td>Suma 4 Trihalometanos (THM)</td>
+<td>21</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>037,1</td>
+<td>Bromodiclorometano CAS 75-27-4</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>037,2</td>
+<td>Bromoformo CAS 75-25-2</td>
+<td>16</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>037,3</td>
+<td>Cloroformo CAS 67-66-3</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>037,4</td>
+<td>Dibromoclorometano CAS 124-48-1</td>
+<td>4</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>038</td>
+<td>Bacterias coliformes</td>
+<td>0</td>
+<td>UFC/100 ml</td>
+<td>14/11/2026 11:46</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>039</td>
+<td>Recuento de colonias a 22ºC</td>
+<td>0</td>
+<td>UFC/1 ml</td>
+<td>11/11/2026 08:05</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>040</td>
+<td>Colifagos somáticos</td>
+<td>0</td>
+<td>UFC/100 ml</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>041</td>
+<td>Aluminio</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>042</td>
+<td>Amonio</td>
+<td>0</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>043</td>
+<td>Carbono Orgánico total</td>
+<td>1</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>044</td>
+<td>Cloro combinado residual</td>
+<td>0</td>
+<td>mg/L</td>
+<td>14/11/2026 11:46</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>045</td>
+<td>Cloro libre residual</td>
+<td>0.7</td>
+<td>mg/L</td>
+<td>14/11/2026 11:46</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>046</td>
+<td>Cloruro</td>
+<td>203</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>047</td>
+<td>Conductividad</td>
+<td>1171</td>
+<td>µS/cm a 20ºC</td>
+<td>14/11/2026 11:46</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>048</td>
+<td>Hierro</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>049</td>
+<td>Manganeso</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>050</td>
+<td>Oxidabilidad</td>
+<td>1.1</td>
+<td>mg O2 /L</td>
+<td>19/02/2003</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>051</td>
+<td>PH</td>
+<td>7.5</td>
+<td>Unidades pH</td>
+<td>14/11/2026 11:46</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>052</td>
+<td>Sodio</td>
+<td>133</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>053</td>
+<td>Sulfato</td>
+<td>136</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>054</td>
+<td>Turbidez</td>
+<td>0</td>
+<td>UNF</td>
+<td>14/11/2026 11:46</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>054,1</td>
+<td>Valor medio/día turbidez en línea</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>054,2</td>
+<td>Valor máximo/día turbidez en línea</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>055</td>
+<td>Indice de Langelier</td>
+<td>0.2</td>
+<td>Unidades pH</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>056</td>
+<td>Color</td>
+<td>0</td>
+<td>mg Pt-Co/L</td>
+<td>14/11/2026 11:46</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>057</td>
+<td>Olor</td>
+<td>1</td>
+<td>In. Dil.</td>
+<td>14/11/2026 11:46</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>058</td>
+<td>Sabor</td>
+<td>0</td>
+<td>In. Dil.</td>
+<td>14/11/2026 11:46</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>059</td>
+<td>Actividad a total</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>060</td>
+<td>Actividad b resto</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>061</td>
+<td>Radon</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>062</td>
+<td>Tritio</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>063</td>
+<td>Dosis Indicativa (Suma radionucleidos) DI</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>063,1</td>
+<td>Di estimada</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>064</td>
+<td>Calcio</td>
+<td>108</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>065</td>
+<td>Dureza Total (CaCO3)</td>
+<td>427</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>066</td>
+<td>Magnesio</td>
+<td>38</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>067</td>
+<td>Potasio</td>
+<td>21</td>
+<td>mg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>068</td>
+<td>OBSERVACIÓN: 17ß-Estradiol CAS 50-28-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>069</td>
+<td>OBSERVACIÓN: Nonilfenol CAS 84852-15-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>070</td>
+<td>OBSERVACIÓN: Azitromicina CAS 83905-01-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>071</td>
+<td>OBSERVACIÓN: Diclofenaco CAS 15307-86-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1001</td>
+<td>PLA: NA_1,2-Dibromoetano o dibromuro de etileno_106-93-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1002</td>
+<td>PLA: NA_1,2-Dicloropropano_78-87-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1003</td>
+<td>PLA: NA_1,3-Dicloropropeno (1,3-D o Telone o EZ-dicloropropeno)_542-75-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1004</td>
+<td>ISO: 1,3-Dicloropropeno E o 1,3-D trans_10061-02-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1005</td>
+<td>PLA: NA_1,4-Diclorobenceno o p-Diclorobenceno_106-46-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1006</td>
+<td>PLA: NA_2,4,5-T (2,4,5-Triclorofenoxiacetico)_93-76-5</td>
+<td>0</td>
+<td>µg/L</td>
+<td>18/10/2022 08:15</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1007</td>
+<td>PLA: A_2,4-D_94-75-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1008</td>
+<td>PLA: A_2,4-DB_94-82-6</td>
+<td>0</td>
+<td>µg/L</td>
+<td>18/05/2021 08:50</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1009</td>
+<td>PLA: A_2-Fenilfenol (orto-fenilfenol o OPP)_90-43-7 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1010</td>
+<td>MET: 3,4 - Dicloroanilina o 3,4-DCA_95-76-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1011</td>
+<td>MET: 4-Isopropilanilina_99-88-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1012</td>
+<td>PLA: A_8- hidroxiquinolina (8-quinolinol o quinolin-8-ol)_148-24-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1013</td>
+<td>PLA: A_Abamectina_71751-41-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1014</td>
+<td>PLA: NA_Acefato_30560-19-1  </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1015</td>
+<td>PLA: A_Acetamiprid_135410-20-7</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1016</td>
+<td>PLA: NA_Acetocloro_34256-82-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1017</td>
+<td>PLA: NA_Alaclor_15972-60-8</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1018</td>
+<td>PLA: NA_Aldicarb_116-06-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1019</td>
+<td>PLA: NA_Aldrin_309-00-2</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1020</td>
+<td>PLA: NA_Ametrina_834-12-8</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1021</td>
+<td>PLA: A_Amidosulfuron_120923-37-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1022</td>
+<td>PLA: A_Aminopiralida (aminopiralid)_150114-71-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1023</td>
+<td>PLA: NA_Amitraz_33089-61-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1024</td>
+<td>PLA: NA_Amitrol_61-82-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1025</td>
+<td>MET: AMPA_1066-51-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1026</td>
+<td>PLA: NA_Anilazina (Dyrene)_101-05-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1027</td>
+<td>PLA: NA_Atraton_CAS 1610-17-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1028</td>
+<td>PLA: NA_Atrazina_1912-24-9</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1029</td>
+<td>MET: Atrazina desetil o Desetil atrazina_6190-65-4</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1030</td>
+<td>MET: Atrazina desisopropil o desisopropil atrazina_1007-28-9</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1031</td>
+<td>MET: Atrazina-2-hidroxi o Hidroxiatrazina_2163-68-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1032</td>
+<td>PLA: A_Azadiractina (Azadiractina A)_11141-17-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1033</td>
+<td>PLA: NA_Azinfos etil_2642-71-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1034</td>
+<td>PLA: NA_Azinfos metil_86-50-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1035</td>
+<td>PLA: A_Azoxistrobina_131860-33-8</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1036</td>
+<td>PLA: NA_Benalaxil_71626-11-4  </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1037</td>
+<td>PLA: A_Benalaxil M_98243-83-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1038</td>
+<td>PLA: NA_Benfluralina_1861-40-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1039</td>
+<td>PLA: NA_Benfuracarb_82560-54-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1040</td>
+<td>PLA: NA_Benomilo_17804-35-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1041</td>
+<td>PLA: A_Bensulfuron_99283-01-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1042</td>
+<td>PLA: A_Bensulfuron-metil (bensulfuron metil ester o bensulfuron metilo)_83055-99-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1043</td>
+<td>PLA: A_Bentazona_25057-89-0 </td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1044</td>
+<td>PLA: A_Bifenox_42576-02-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1045</td>
+<td>PLA: NA_Bifentrin_82657-04-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1046</td>
+<td>PLA: NA_Bitertanol_55179-31-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1047</td>
+<td>PLA: A_Bixafen_581809-46-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1048</td>
+<td>PLA: A_Boscalida_188425-85-6</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1049</td>
+<td>PLA: NA_Bromacilo_314-40-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1050</td>
+<td>PLA: NA_Bromadiolona_28772-56-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1051</td>
+<td>PLA: NA_Bromofos etil_4824-78-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1052</td>
+<td>PLA: NA_Bromofos metil (Bromofos)_2104-96-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1053</td>
+<td>PLA: NA_Bromometano (bromuro de metilo)_74-83-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1054</td>
+<td>PLA: NA_Bromopropilato_18181-80-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1055</td>
+<td>PLA: NA_Bromoxinil_1689-84-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1056</td>
+<td>PLA: A_Bupirimato_41483-43-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1057</td>
+<td>PLA: A_Buprofecin_69327-76-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1058</td>
+<td>PLA: NA_Butoxido de piperonilo (PBO)_51-03-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1059</td>
+<td>PLA: NA_Cadusafos_95465-99-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1060</td>
+<td>PLA: A_Captan_133-06-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1061</td>
+<td>PLA: NA_Carbaril_63-25-2</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1062</td>
+<td>PLA: NA_Carbendazima_10605-21-7</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1063</td>
+<td>PLA: NA_Carbofenotion_786-19-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1064</td>
+<td>PLA: NA_Carbofurano_1563-66-2</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1065</td>
+<td>PLA: NA_Carbosulfan_55285-14-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1066</td>
+<td>PLA: NA_Carboxina_5234-68-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1067</td>
+<td>PLA: NA_Cianazina_21725-46-2</td>
+<td>0</td>
+<td>µg/L</td>
+<td>18/10/2022 08:15</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1068</td>
+<td>PLA: NA_Cianofenfos_13067-93-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1069</td>
+<td>PLA: A_Ciazofamida_120116-88-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1070</td>
+<td>PLA: NA_Cibutrina_28159-98-0 </td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>107,1</td>
+<td>Legionella pneumophila serotipo distinto del 1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1071</td>
+<td>PLA: A_Cicloxidim (cicloxidin)_101205-02-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1072</td>
+<td>PLA: A_Ciflufenamida (ciflufenamid)_180409-60-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1073</td>
+<td>PLA: NA_Ciflutrina_68359-37-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1074</td>
+<td>PLA: NA_Ciflutrina beta_1820573-27-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1075</td>
+<td>PLA: A_Cihalofop-butilo (Cihalofop-butil)_122008-85-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1076</td>
+<td>PLA: NA_Cihalotrin_68085-85-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1077</td>
+<td>PLA: NA_Cihalotrin gamma_76703-62-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1078</td>
+<td>PLA: A_Cihalotrin lambda _91465-08-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1079</td>
+<td>PLA: A_Cimoxanilo_57966-95-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1080</td>
+<td>PLA: NA_Cinosulfuron_94593-91-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1081</td>
+<td>PLA: A_Cipermetrina_52315-07-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1082</td>
+<td>PLA: NA_Cipermetrina Alfa_67375-30-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1083</td>
+<td>PLA: NA_Cipermetrina Beta_65731-84-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1084</td>
+<td>ISO: Cipermetrina Theta_71697-59-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1085</td>
+<td>PLA: NA_Cipermetrina Zeta_52315-07-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1086</td>
+<td>PLA: NA_Ciprazina_22936-86-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1087</td>
+<td>PLA: NA_Ciproconazol_94361-06-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1088</td>
+<td>PLA: A_Ciprodinil_121552-61-2 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1089</td>
+<td>PLA: A_Cletodim (Cletodin)_99129-21-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1090</td>
+<td>PLA: A_Clodinafop_114420-56-3 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1091</td>
+<td>PLA: A_Clodinafop propargil_105512-06-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1092</td>
+<td>PLA: A_Clomazona_81777-89-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1093</td>
+<td>PLA: A_Clopiralida_1702-17-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1094</td>
+<td>PLA: A_Clorantraniliprol_500008-45-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1095</td>
+<td>PLA: NA_Clordano_57-74-9_12789-03-6 (i.a. técnico)</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1096</td>
+<td>ISO: Clordano cis_5103-71-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1097</td>
+<td>ISO: Clordano trans_5103-74-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1098</td>
+<td>PLA: NA_Clordecona_143-50-0 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1099</td>
+<td>PLA: NA_Clorfenvinfos_470-90-6</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1100</td>
+<td>PLA: NA_Cloridazona_1698-60-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1101</td>
+<td>PLA: NA_Clorobenzilato_510-15-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1102</td>
+<td>PLA: NA_Cloroneb_2675-77-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1103</td>
+<td>PLA: NA_Cloropicrina (Tricloronitrometano)_76-06-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1104</td>
+<td>PLA: NA_Clorotalonil o clortalonil_1897-45-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1105</td>
+<td>PLA: A_Clorotoluron o clortoluron_15545-48-9 </td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1106</td>
+<td>PLA: NA_Clorpirifos (clorpirifos etil)_2921-88-2</td>
+<td>0</td>
+<td>µg/L</td>
+<td>20/10/2020 08:38</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1107</td>
+<td>PLA: NA_Clorpirifos metil_5598-13-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1108</td>
+<td>MET: Clorpirifos metil oxon_5598-52-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1109</td>
+<td>MET: Clorpirifos oxon_5598-15-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1110</td>
+<td>PLA: NA_Clorprofam_101-21-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1111</td>
+<td>PLA: NA_Clorsulfuron o clorosulfuron_64902-72-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1112</td>
+<td>PLA: NA_Clortal dimetil (Dacthal)_1861-32-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1113</td>
+<td>PLA: NA_Clotianidina_210880-92-5 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1114</td>
+<td>PLA: NA_Clozolinato_84332-86-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1115</td>
+<td>PLA: NA_Coumafos_56-72-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1116</td>
+<td>PLA: NA_Dalapon_75-99-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1117</td>
+<td>PLA: A_Dazomet_533-74-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1118</td>
+<td>PLA: NA_DBCP_96-12-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1119</td>
+<td>MET: DDD, o,p´ (o,p´-TDE o Mitotane)_53-19-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1120</td>
+<td>MET: DDD, p,p´  (p,p¿-TDE o Rothane)_72-54-8</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1121</td>
+<td>MET: DDE, o,p´  _3424-82-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1122</td>
+<td>MET: DDE, p,p´_72-55-9</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1123</td>
+<td>PLA: NA_DDT_8017-34-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1124</td>
+<td>ISO: DDT, o,p´_789-02-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1125</td>
+<td>ISO: DDT, p,p´ (Clofenotane o Diclophane)_50-29-3</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1126</td>
+<td>PLA: NA_Deet (N,N-diethyl-m-toluamide)_134-62-3 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1127</td>
+<td>PLA: A_Deltametrina_52918-63-5 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1128</td>
+<td>PLA: NA_Demeton_8065-48-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1129</td>
+<td>ISO: Demeton O_298-03-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1130</td>
+<td>ISO: Demeton S_126-75-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1131</td>
+<td>PLA: NA_Demeton S metil_919-86-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1132</td>
+<td>PLA: NA_Demeton S metilsulfona_17040-19-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1133</td>
+<td>PLA: NA_Desmedifan_13684-56-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1134</td>
+<td>PLA: NA_Desmetrina_1014-69-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1135</td>
+<td>PLA: NA_Diazinon_333-41-5</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1136</td>
+<td>PLA: A_Dicamba_1918-00-9 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1137</td>
+<td>PLA: NA_Diclobenil_1194-65-6</td>
+<td>0</td>
+<td>µg/L</td>
+<td>20/10/2020 08:38</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1138</td>
+<td>PLA: NA_Diclofluanida_1085-98-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1139</td>
+<td>PLA: A_Diclofop_40843-25-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1140</td>
+<td>PLA: A_Diclofop-metil_51338-27-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1141</td>
+<td>PLA: NA_Dicloran_99-30-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1142</td>
+<td>PLA: NA_Diclorfention o Diclofention_97-17-6 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1143</td>
+<td>PLA: NA_Diclorprop o 2,4-DP_120-36-5  </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1144</td>
+<td>PLA: A_Diclorprop P_15165-67-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1145</td>
+<td>PLA: NA_Diclorvos (DDVP)_62-73-7 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1146</td>
+<td>PLA: NA_Dicofol_115-32-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1147</td>
+<td>PLA: NA_Dieldrin_60-57-1</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1148</td>
+<td>PLA: NA_Dietofencarb_87130-20-9 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1149</td>
+<td>PLA: A_Difenoconazol_119446-68-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1150</td>
+<td>PLA: NA_Difetialona_104653-34-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1151</td>
+<td>PLA: NA_Diflubenzuron_35367-38-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1152</td>
+<td>PLA: A_Diflufenican_83164-33-4</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1153</td>
+<td>PLA: A_Dimetacloro_50563-36-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1154</td>
+<td>PLA: NA_Dimetametrina_22936-75-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1155</td>
+<td>PLA: NA_Dimetenamida_87674-68-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1156</td>
+<td>PLA: A_Dimetenamida P_163515-14-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1157</td>
+<td>PLA: NA_Dimetoate o Fosfamidon_60-51-5</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1158</td>
+<td>PLA: NA_Dimetomorf_110488-70-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1159</td>
+<td>ISO: Dimetomorf E_113210-97-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1160</td>
+<td>ISO: Dimetomorf Z_113210-98-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1161</td>
+<td>PLA: NA_Dimoxistrobina_149961-52-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1162</td>
+<td>PLA: NA_Dinocap_39300-45-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1163</td>
+<td>PLA: NA_Dinoseb_88-85-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1164</td>
+<td>PLA: NA_Dinoterb_1420-07-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1165</td>
+<td>PLA: NA_Dioxation_78-34-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1166</td>
+<td>PLA: NA_Diquat_2764-72-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1167</td>
+<td>PLA: NA_Diquat dibromide_85-00-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1168</td>
+<td>PLA: NA_Diquat dicloruro_4032-26-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1169</td>
+<td>PLA: NA_Disulfiran_97-77-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1170</td>
+<td>PLA: NA_Disulfoton (Thiodemeton)_298-04-4 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1171</td>
+<td>PLA: NA_Diuron_330-54-1</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1172</td>
+<td>PLA: NA_DNOC_534-52-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1173</td>
+<td>PLA: A_Dodina_ 2439-10-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1174</td>
+<td>PLA: NA_EDTA_60-00-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1175</td>
+<td>PLA: A_Emamectina_119791-41-2 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1176</td>
+<td>PLA: A_Emamectina benzoato_155569-91-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1177</td>
+<td>ISO: Emamectina benzoato B1a_138511-97-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1178</td>
+<td>ISO: Emamectina benzoato B1b_138511-98-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1179</td>
+<td>PLA: NA_Endosulfan_115-29-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1180</td>
+<td>ISO: Endosulfan alfa_959-98-8</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1181</td>
+<td>ISO: Endosulfan beta_33213-65-9</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1182</td>
+<td>MET: Endosulfan eter_3369-52-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1183</td>
+<td>MET: Endosulfan lactona_3868-61-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1184</td>
+<td>MET: Endosulfan sulfato_1031-07-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1185</td>
+<td>PLA: NA_Endrin_72-20-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1186</td>
+<td>MET: Endrin aldehido_7421-93-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1187</td>
+<td>MET: Endrin cetona_53494-70-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1188</td>
+<td>PLA: NA_EPN_2104-64-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1189</td>
+<td>PLA: NA_Epoxiconazol_133855-98-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1190</td>
+<td>PLA: NA_Eptam (EPTC)_759-94-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1191</td>
+<td>PLA: A_Esfenvalerato_66230-04-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1192</td>
+<td>PLA: NA_Espiromesifeno_283594-90-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1193</td>
+<td>PLA: NA_Espirotetramato_203313-25-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1194</td>
+<td>PLA: NA_Etalfluralina_55283-68-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1195</td>
+<td>PLA: NA_Etidimuron_30043-49-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1196</td>
+<td>PLA: NA_Etilan (perthane o etil-DDD)_72-56-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1197</td>
+<td>PLA: NA_Etiofencarb_29973-13-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1198</td>
+<td>PLA: NA_Etion_563-12-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1199</td>
+<td>PLA: A_Etofenprox_80844-07-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1200</td>
+<td>PLA: A_Etofumesato_26225-79-6</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1201</td>
+<td>PLA: NA_Etoprofos (etoprop)_13194-48-4   </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1202</td>
+<td>PLA: NA_Etridiazol_2593-15-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1203</td>
+<td>PLA: NA_Etrimfos_38260-54-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1204</td>
+<td>PLA: NA_Famfur_52-85-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1205</td>
+<td>PLA: NA_Fenamifos_22224-92-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1206</td>
+<td>PLA: NA_Fenarimol_60168-88-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1207</td>
+<td>PLA: A_Fenazaquina_120928-09-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1208</td>
+<td>PLA: NA_Fenbuconazol_114369-43-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1209</td>
+<td>PLA: NA_Fenclorfos (trolene or Ronnel)_299-84-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1210</td>
+<td>PLA: A_Fenhexamida_126833-17-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1211</td>
+<td>PLA: NA_Fenitrotion_122-14-5</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1212</td>
+<td>PLA: A_Fenmedifan_13684-63-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1213</td>
+<td>PLA: NA_Fenoprop o 2,4,5-TP (Silvex)_93-72-1 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1214</td>
+<td>PLA: NA_Fenoxaprop_95617-09-7 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1215</td>
+<td>PLA: A_Fenoxaprop P_113158-40-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1216</td>
+<td>PLA: A_Fenoxaprop P etil_71283-80-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1217</td>
+<td>PLA: NA_Fenoxicarb_72490-01-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1218</td>
+<td>PLA: NA_Fenpirazamina_1234703-81-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1219</td>
+<td>PLA: A_Fenpiroximato_134098-61-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1220</td>
+<td>PLA: NA_Fenpropatrin_39515-41-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1221</td>
+<td>PLA: NA_Fenpropimorf_67564-91-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1222</td>
+<td>PLA: NA_Fensulfotion_115-90-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1223</td>
+<td>PLA: NA_Fention (MPP o mercaptophos)_55-38-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1224</td>
+<td>PLA: NA_Fentoato_2597-03-7.</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1225</td>
+<td>PLA: NA_Fenvalerato_51630-58-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1226</td>
+<td>PLA: NA_Ferbam_14484-64-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1227</td>
+<td>PLA: NA_Fipronil_120068-37-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1228</td>
+<td>PLA: A_Flazasulfuron_14040-78-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1229</td>
+<td>PLA: A_Flonicamid_158062-67-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1230</td>
+<td>PLA: A_Florasulan o Florasulam_145701-23-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1231</td>
+<td>PLA: NA_Fluazifop_69335-91-7 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1232</td>
+<td>PLA: NA_Fluazifop butilo_69806-50-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1233</td>
+<td>PLA: A_Fluazifop P_83066-88-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1234</td>
+<td>PLA: A_Fluazifop P butilo_79241-46-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1235</td>
+<td>PLA: NA_Flucitrinato_70124-77-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1236</td>
+<td>PLA: A_Fludioxonil_131341-86-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1237</td>
+<td>PLA: NA_Flufenacet (Fluthiamide)_142459-58-3 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1238</td>
+<td>PLA: NA_Flufenoxuron_101463-69-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1239</td>
+<td>PLA: A_Flumioxazina_103361-09-7 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1240</td>
+<td>PLA: A_Fluometuron_2164-17-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1241</td>
+<td>PLA: A_Fluopicolida_239110-15-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1242</td>
+<td>PLA: A_Fluopiran_658066-35-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1243</td>
+<td>PLA: A_Fluroxipir_69377-81-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1244</td>
+<td>PLA: NA_Flusilazol_85509-19-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1245</td>
+<td>PLA: NA_Fluvalinato_69409-94-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1246</td>
+<td>PLA: A_Fluvalinato T (Tau-fluvalinato)_102851-06-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1247</td>
+<td>PLA: A_Fluxapirosad_907204-31-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1248</td>
+<td>PLA: A_Folpet_133-07-3 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1249</td>
+<td>PLA: NA_Fonofos (Dyfonate)_944-22-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1250</td>
+<td>PLA: NA_Forato_298-02-2   </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1251</td>
+<td>PLA: A_Forclorfenuron_68157-60-8 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1252</td>
+<td>PLA: NA_Formaldehído_50-00-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1253</td>
+<td>PLA: NA_Formotion_2540-82-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1254</td>
+<td>PLA: NA_Fosalone_2310-17-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1255</td>
+<td>PLA: A_FosetIl_15845-66-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1256</td>
+<td>PLA: A_FosetIl AL_39148-24-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1257</td>
+<td>PLA: NA_Fosmet_732-11-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1258</td>
+<td>PLA: A_Glifosato_1071-83-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1259</td>
+<td>PLA: A_Glifosato sal isopropilamina_38641-94-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1260</td>
+<td>PLA: NA_Glufosinato_51276-47-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1261</td>
+<td>PLA: NA_Glufosinato amonico_77182-82-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1262</td>
+<td>ISO: HCH alfa o alfa-BHC_319-84-6</td>
+<td>0</td>
+<td>µg/L</td>
+<td>20/10/2020 08:38</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1263</td>
+<td>ISO: HCH beta o beta-BHC_319-85-7</td>
+<td>0</td>
+<td>µg/L</td>
+<td>20/10/2020 08:38</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1264</td>
+<td>ISO: HCH delta o delta-BHC_319-86-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1265</td>
+<td>ISO: HCH epsilon_ 6108-10-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1266</td>
+<td>PLA: NA_HCH gamma o LINDANO_58-89-9</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1267</td>
+<td>PLA: NA_HCH o BHC  (Hexaclorociclohexano o t-HCH)_608-73-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1268</td>
+<td>PLA: NA_Heptacloro_76-44-8 </td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1269</td>
+<td>MET: NA_Heptacloro epoxido_1024-57-3</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1270</td>
+<td>MET: NA_Heptacloro epoxido, trans (heptacloro epoxido A)_28044-83-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1271</td>
+<td>PLA: NA_Heptenofos_23560-59-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1272</td>
+<td>PLA: NA_Hexaclorobenceno o HCB_118-74-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1273</td>
+<td>PLA: NA_Hexaconazol_79983-71-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1274</td>
+<td>PLA: NA_Hexaflumuron_86479-06-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1275</td>
+<td>PLA: NA_Hexazinona_51235-04-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1276</td>
+<td>PLA: A_Hexitiazox_78587-05-0</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1277</td>
+<td>PLA: NA_Hidroxido de trifenilestaño (Hidroxido de Fentin o TPTH)_76-87-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1278</td>
+<td>PLA: A_Imazalil_35554-44-0</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1279</td>
+<td>PLA: NA_Imazametabenz_100728-84-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1280</td>
+<td>ISO: Imazametabenz (isomero para)_89318-82-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1281</td>
+<td>PLA: NA_Imazametabenz metil_81405-85-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1282</td>
+<td>PLA: A_Imazamox_114311-32-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1283</td>
+<td>PLA: NA_Imidacloprid_138261-41-3</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1284</td>
+<td>PLA: NA_Indoxacarb_173584-44-6 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1285</td>
+<td>PLA: A_Iodosulfuron_185119-76-0 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1286</td>
+<td>PLA: A_Iodosulfuron metil (iodosulfuron metilo Iodosulfuron metil ester)_144550-06-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1287</td>
+<td>PLA: A_Iodosulfuron metil sodio_144550-36-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1288</td>
+<td>PLA: NA_Ioxynil_1689-83-4 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1289</td>
+<td>PLA: NA_Ioxynil octanoato_3861-47-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1290</td>
+<td>PLA: NA_Ipconazol_125225-28-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1291</td>
+<td>PLA: NA_Iprodiona_36734-19-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1292</td>
+<td>PLA: A_Iprovalicarb_140923-17-7 </td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1293</td>
+<td>PLA: NA_Isocarbofos_24353-61-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1294</td>
+<td>ISO: Isodrin_465-73-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1295</td>
+<td>PLA: NA_Isoprocarb_2631-40-5</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1296</td>
+<td>PLA: NA_Isoprotiolano_50512-35-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1297</td>
+<td>PLA: NA_Isoproturon_34123-59-6</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1298</td>
+<td>PLA: NA_Isopyrazam_881685-58-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1299</td>
+<td>PLA: A_Isoxaben_82558-50-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1300</td>
+<td>PLA: A_Isoxaflutol_141112-29-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1301</td>
+<td>PLA: A_Kresoxim metil_143390-89-0 </td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1302</td>
+<td>PLA: A_Lenacilo_ 2164-08-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1303</td>
+<td>PLA: NA_leptofos_21609-90-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1304</td>
+<td>PLA: NA_Linuron_330-55-2</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1305</td>
+<td>PLA: NA_Lufenuron_103055-07-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1306</td>
+<td>PLA: A_Malation_121-75-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1307</td>
+<td>MET: Malation oxon o Malaoxon_1634-78-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1308</td>
+<td>PLA: NA_Mancozeb_ 8018-01-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1309</td>
+<td>PLA: A_Mandipropamida o Mandipropamid_374726-62-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1310</td>
+<td>PLA: NA_Maneb_12427-38-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1311</td>
+<td>PLA: A_MCPA_ 94-74-6 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1312</td>
+<td>PLA: A_MCPB_ 94-81-5 </td>
+<td>0</td>
+<td>µg/L</td>
+<td>18/05/2021 08:50</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1313</td>
+<td>PLA: NA_Mecarbam_2595-54-2   </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1314</td>
+<td>PLA: NA_Mecoprop (MCPP)_7085-19-0</td>
+<td>0</td>
+<td>µg/L</td>
+<td>18/10/2022 08:15</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1315</td>
+<td>PLA: A_Mecoprop P (MCPP-P)_16484-77-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1316</td>
+<td>PLA: NA_Mepanipirina_110235-47-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1317</td>
+<td>PLA: NA_Merfos_150-50-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1318</td>
+<td>PLA: A_Mesosulfuron_400852-66-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1319</td>
+<td>PLA: A_Mesosulfuron metil_208465-21-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1320</td>
+<td>PLA: A_Mesotriona_104206-82-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1321</td>
+<td>PLA: NA_Metabenztiazuron_18691-97-9</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1322</td>
+<td>PLA: NA_Metaflumizona_139968-49-3 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1323</td>
+<td>PLA: A_Metalaxil_57837-19-1</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1324</td>
+<td>PLA: A_Metalaxil M_70630-17-0 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1325</td>
+<td>PLA: A_Metam_144-54-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1326</td>
+<td>PLA: A_Metam sodio_137-42-8 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1327</td>
+<td>PLA: NA_Metamidofos_10265-92-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1328</td>
+<td>PLA: A_Metamitrona_ 41394-05-2 </td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1329</td>
+<td>PLA: A_Metazacloro_67129-08-2 </td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1330</td>
+<td>PLA: A_Metconazol_125116-23-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1331</td>
+<td>PLA: NA_Metidation_950-37-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1332</td>
+<td>PLA: NA_Metiocarb_2032-65-7</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1333</td>
+<td>PLA: NA_Metiram_9006-42-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1334</td>
+<td>PLA: A_Metobromuron_3060-89-7 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1335</td>
+<td>PLA: NA_Metolacloro_51218-45-2</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1336</td>
+<td>MET: Metolacloro ESA_171118-09-5</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1337</td>
+<td>ISO: Metolacloro R_178961-20-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1338</td>
+<td>PLA: NA_Metolacloro S_87392-12-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1339</td>
+<td>PLA: NA_Metomilo_16752-77-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1340</td>
+<td>PLA: NA_Metoxiclor (methoxy-DDT or DMDT)_72-43-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1341</td>
+<td>PLA: A_Metoxifenozida_161050-58-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1342</td>
+<td>PLA: NA_Metoxuron_19937-59-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1343</td>
+<td>PLA: NA_Metribuzina_21087-64-9 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1344</td>
+<td>PLA: A_Metsulfuron_79510-48-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1345</td>
+<td>PLA: A_Metsulfuron metil_74223-64-6 </td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1346</td>
+<td>PLA: NA_Mevinfos_7786-34-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1347</td>
+<td>PLA: NA_Miclobutanilo_88671-89-0 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1348</td>
+<td>PLA: NA_Mirex (Dechlorane o Paramex o Perchlordecone)_2385-85-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1349</td>
+<td>PLA: NA_Molinato_2212-67-1</td>
+<td>0</td>
+<td>µg/L</td>
+<td>20/10/2020 08:38</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1350</td>
+<td>PLA: NA_Monocrotofos (azodrin)_6923-22-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1351</td>
+<td>PLA: NA_Monolinuron_1746-81-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1352</td>
+<td>MET: N,N-dimetilsulfamida o N,N-DMS_3984-14-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1353</td>
+<td>PLA: NA_Nabam_142-59-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1354</td>
+<td>PLA: NA_Naled_300-76-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1355</td>
+<td>PLA: A_Napropamida o Napropamid_15299-99-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1356</td>
+<td>PLA: A_Nicosulfuron_111991-09-4 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1357</td>
+<td>PLA: NA_Nitenpyram_150824-47-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1358</td>
+<td>MET: N-nitrosodimetilamina o NDMA_62-75-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1359</td>
+<td>MET: Nonaclor_3734-49-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1360</td>
+<td>MET: Nonaclor cis_5103-73-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1361</td>
+<td>MET: Nonaclor trans_39765-80-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1362</td>
+<td>PLA: NA_Norflurazon_27314-13-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1363</td>
+<td>PLA: NA_Nuarimol (triminol)_63284-71-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1364</td>
+<td>PLA: NA_Ometoato_1113-02-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1365</td>
+<td>PLA: NA_Oxadiazon_19666-30-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1366</td>
+<td>PLA: NA_Oxadisil_77732-09-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1367</td>
+<td>PLA: NA_Oxamilo_23135-22-0 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1368</td>
+<td>MET: Oxiclordano_27304-13-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1369</td>
+<td>PLA: NA_Oxidemeton metil_301-12-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1370</td>
+<td>PLA: A_Oxifluorfen_42874-03-3 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1371</td>
+<td>PLA: A_Paclobutrazol_76738-62-0 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1372</td>
+<td>PLA: NA_Paraquat_4685-14-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1373</td>
+<td>PLA: NA_Paraquat dicloruro_1910-42-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1374</td>
+<td>PLA: NA_Paration etil  (paration)_56-38-2</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1375</td>
+<td>PLA: NA_Paration metil_298-00-0</td>
+<td>0</td>
+<td>µg/L</td>
+<td>18/10/2022 08:15</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1376</td>
+<td>MET: Paration metil oxon (Paraoxon metil)_950-35-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1377</td>
+<td>MET: Paration oxon o Paraoxon_311-45-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1378</td>
+<td>PLA: NA_Pencicuron_66063-05-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1379</td>
+<td>PLA: A_Penconazol_66246-88-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1380</td>
+<td>PLA: A_Pendimetalina_40487-42-1</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1381</td>
+<td>PLA: A_Penoxsulan_219714-96-2 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1382</td>
+<td>MET: Pentacloroanilina_527-20-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1383</td>
+<td>MET: Pentaclorobenceno o PCB_608-93-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1384</td>
+<td>PLA: NA_Pentaclorofenol_87-86-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1385</td>
+<td>PLA: NA_Permetrina_52645-53-1 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1386</td>
+<td>ISO: Permetrina cis_61949-76-6  </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1387</td>
+<td>ISO: Permetrina trans_61949-77-7    </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1388</td>
+<td>PLA: NA_Peroxido de dibenzoilo_94-36-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1389</td>
+<td>PLA: A_Peroxido de hidrogeno_7722-84-1 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1390</td>
+<td>PLA: A_Petoxamida_106700-29-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1391</td>
+<td>PLA: A_Picolinafen_137640-84-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1392</td>
+<td>PLA: NA_Pimetrocina_123312-89-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1393</td>
+<td>PLA: A_Pinoxaden_243973-20-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1394</td>
+<td>PLA: A_Piraclostrobin_175013-18-0</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1395</td>
+<td>PLA: NA_Pirazofos_13457-18-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1396</td>
+<td>PLA: A_Piridaben_96489-71-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1397</td>
+<td>PLA: A_Piridato_55512-33-9 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1398</td>
+<td>PLA: NA_Pirifenox_88283-41-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1399</td>
+<td>PLA: A_Pirimetanil_53112-28-0 </td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1400</td>
+<td>PLA: A_Pirimicarb_23103-98-2 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1401</td>
+<td>PLA: NA_Pirimifos etil_23505-41-1 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1402</td>
+<td>PLA: A_Pirimifos metil_29232-93-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1403</td>
+<td>PLA: A_Piriofenona_688046-61-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1404</td>
+<td>PLA: A_Piriproxifen_95737-68-1 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1405</td>
+<td>PLA: NA_Procimidona_32809-16-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1406</td>
+<td>PLA: NA_Procloraz_67747-09-5 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1407</td>
+<td>PLA: NA_Profenofos_41198-08-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1408</td>
+<td>PLA: NA_Profoxidim_139001-49-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1409</td>
+<td>PLA: NA_Promecarb_2631-37-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1410</td>
+<td>PLA: NA_Prometon_1610-18-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1411</td>
+<td>PLA: NA_Prometrina_7287-19-6</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1412</td>
+<td>PLA: NA_Propacloro_1918-16-7</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1413</td>
+<td>PLA: A_Propamocarb_24579-73-5 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1414</td>
+<td>PLA: A_Propamocarb cloridrato_25606-41-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1415</td>
+<td>PLA: NA_Propanil_709-98-8</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1416</td>
+<td>PLA: A_Propaquizafop_111479-05-1 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1417</td>
+<td>PLA: NA_Propargita_2312-35-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1418</td>
+<td>PLA: NA_Propazina_139-40-2</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1419</td>
+<td>PLA: NA_Propiconazol_60207-90-1</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1420</td>
+<td>PLA: NA_Propineb_12071-83-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1421</td>
+<td>PLA: NA_Propisocloro_86763-47-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1422</td>
+<td>PLA: A_Propizamida_23950-58-5 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1423</td>
+<td>PLA: NA_Propoxur_114-26-1</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1424</td>
+<td>PLA: A_Prosulfocarb_52888-80-9 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1425</td>
+<td>PLA: A_Protioconazol_178928-70-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1426</td>
+<td>PLA: NA_Protiofos (Tokution)_34643-46-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1427</td>
+<td>PLA: NA_Quinalfos_13593-03-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1428</td>
+<td>PLA: A_Quinmerac_90717-03-6 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1429</td>
+<td>PLA: NA_Quinometionato o Oxythioquinox_2439-01-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1430</td>
+<td>PLA: NA_Quinoxifeno_124495-18-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1431</td>
+<td>PLA: NA_Quintoceno_82-68-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1432</td>
+<td>PLA: NA_Quizalofop_76578-12-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1433</td>
+<td>PLA: NA_Quizalofop etil_76578-14-8</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1434</td>
+<td>PLA: A_Quizalofop P_94051-08-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1435</td>
+<td>PLA: A_Quizalofop P etil_100646-51-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1436</td>
+<td>PLA: A_Quizalofop P tefuril_200509-41-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1437</td>
+<td>PLA: A_Rimsulfuron_122931-48-0 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1438</td>
+<td>PLA: NA_Sebutilazina_7286-69-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1439</td>
+<td>PLA: NA_Secbutemon (Isobumeton)_26259-45-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1440</td>
+<td>PLA: NA_Simazina_122-34-9</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1441</td>
+<td>MET: Simazina 2-hidroxi_ 2599-11-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1442</td>
+<td>PLA: NA_Simetrina_1014-70-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1443</td>
+<td>PLA: NA_Spinetoram_935545-74-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1444</td>
+<td>PLA: A_Spinosad_168316-95-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1445</td>
+<td>ISO: Spinosyn A_131929-60-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1446</td>
+<td>ISO: Spinosyn D_131929-63-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1447</td>
+<td>PLA: NA_Spirodiclofen (spirodiclofeno)_148477-71-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1448</td>
+<td>PLA: A_Sulcotriona_99105-77-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1449</td>
+<td>PLA: NA_Sulfotep (Dithion, Dithiofos o Thiotep)_3689-24-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1450</td>
+<td>PLA: A_Sulfoxaflor_946578-00-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1451</td>
+<td>PLA: NA_Sulprofos_35400-43-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1452</td>
+<td>PLA: A_Tebuconazol_107534-96-3 </td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1453</td>
+<td>PLA: A_Tebufenocida_112410-23-8 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1454</td>
+<td>PLA: A_Tebufenpirad_119168-77-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1455</td>
+<td>PLA: NA_Tebutiuron_34014-18-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1456</td>
+<td>PLA: NA_Teflubenzuron_83121-18-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1457</td>
+<td>PLA: A_tembotriona_335104-84-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1458</td>
+<td>PLA: NA_Temefos_3383-96-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1459</td>
+<td>PLA: NA_TEPP (O,O -TEPP o tetraetil pirofosfato)_107-49-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1460</td>
+<td>PLA: NA_Tepraloxidim_149979-41-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1461</td>
+<td>PLA: NA_Terbufos_13071-79-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1462</td>
+<td>PLA: NA_Terbumetona_33693-04-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1463</td>
+<td>MET: Terbumetona desetil_30125-64-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1464</td>
+<td>PLA: A_Terbutilazina_5915-41-3 </td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1465</td>
+<td>MET: Terbutilazina 2-hidroxi_66753-07-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1466</td>
+<td>MET: Terbutilazina desetil o Desetil terbutilazina_30125-63-4</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1467</td>
+<td>PLA: NA_Terbutrina_886-50-0</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1468</td>
+<td>PLA: NA_Tetraclorvinfos o Stirofos_22248-79-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1469</td>
+<td>PLA: A_Tetraconazol_112281-77-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1470</td>
+<td>PLA: NA_Tetradifon_116-29-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1471</td>
+<td>PLA: NA_Tetrametrina_7696-12-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1472</td>
+<td>PLA: A_Tiabendazol_148-79-8</td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1473</td>
+<td>PLA: NA_Tiacloprid_111988-49-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1474</td>
+<td>PLA: NA_Tiametoxam_153719-23-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1475</td>
+<td>PLA: A_Tifensulfuron metil_79277-27-3 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1476</td>
+<td>PLA: NA_Tiobencarb (bentiocarb)_28249-77-6</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaImPar">
+<td>1477</td>
+<td>PLA: NA_Tiodicarb_59669-26-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1478</td>
+<td>PLA: NA_Tiofanato etil o tiofanato_23564-06-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1479</td>
+<td>PLA: NA_Tiofanato metil (tiofanato metilo)_23564-05-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1480</td>
+<td>PLA: NA_Tiram_137-26-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1481</td>
+<td>PLA: NA_Tolilfluanida_731-27-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1482</td>
+<td>PLA: NA_Toxafeno_8001-35-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1483</td>
+<td>PLA: NA_Triadimefon _43121-43-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1484</td>
+<td>PLA: NA_Triadimenol_55219-65-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1485</td>
+<td>PLA: A_Trialato_2303-17-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1486</td>
+<td>PLA: NA_Triazofos_24017-47-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1487</td>
+<td>PLA: A_Tribenuron (metometuron)_106040-48-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1488</td>
+<td>PLA: A_Tribenuron metil_101200-48-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1489</td>
+<td>PLA: A_Triclopir_55335-06-3 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1490</td>
+<td>PLA: A_Triclopir sal trietanolamina_57213-69-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1491</td>
+<td>PLA: NA_Triclorfon (Metrifonato)_52-68-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1492</td>
+<td>PLA: NA_Tricloronato_327-98-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1493</td>
+<td>PLA: NA_Trietazina (Chlortriazine)_1912-26-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1494</td>
+<td>MET: Trietilfosforotioato_126-68-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1495</td>
+<td>PLA: A_Trifloxistrobina_141517-21-7 </td>
+<td>0</td>
+<td>µg/L</td>
+<td>19/10/2026 12:36</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1496</td>
+<td>PLA: NA_Triflumuron_64628-44-0 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1497</td>
+<td>PLA: NA_Trifluralina_1582-09-8</td>
+<td>0</td>
+<td>µg/L</td>
+<td>21/07/2025 08:10</td>
+<td>LABORATORI D'AIGÜES DE BARCELONA</td></tr>
+<tr class="celdaParU">
+<td>1498</td>
+<td>PLA: NA_Triflusulfuron_135990-29-3 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1499</td>
+<td>PLA: NA_Triflusulfuron metil_126535-15-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1500</td>
+<td>PLA: NA_Tritosulfuron_142469-14-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1501</td>
+<td>PLA: NA_Triziclazol_41814-78-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1502</td>
+<td>PLA: NA_Vinclozolin_50471-44-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1503</td>
+<td>PLA: NA_Zineb_12122-67-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1504</td>
+<td>PLA: A_Ziram_137-30-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1505</td>
+<td>PLA: A_Zoxamida_156052-68-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1506</td>
+<td>PLA: A_Aclonifeno_74070-46-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1507</td>
+<td>PLA: NA_Acrinatrin_101007-06-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>152</td>
+<td>PROTOZOOS: Cryptosporidium parvum </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1581</td>
+<td>PLA: A_Ametoctradin_865318-97-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1582</td>
+<td>PLA: NA_Cinidon-etilo_142891-20-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1583</td>
+<td>PLA: NA_Flutriafol _76674-21-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1584</td>
+<td>MET: Aldicarb Sulfona_1646-88-4 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1585</td>
+<td>MET: Aldicarb Sulfóxido_1646-87-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1586</td>
+<td>PLA: A_Fostiazato_98886-44-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1587</td>
+<td>ISO: Mevinfos (Z) o trans-Mevinfos_338-45-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1588</td>
+<td>ISO: Mevinfos (E) o cis-Mevinfos_298-01-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1591</td>
+<td>PLA: A_Benzovindiflupir_1072957-71-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1592</td>
+<td>MET: Espirotetramato ketohidroxi_1172134-11-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1593</td>
+<td>PLA: A_Fenpicoxamida_517875-34-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1594</td>
+<td>PLA: A_Florpirauxifen-bencil_1390661-72-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1595</td>
+<td>PLA: A_Halauxifen metil_943831-98-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1596</td>
+<td>PLA: A_Mefentrifluconazol_1417782-03-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1597</td>
+<td>PLA: NA_Meptildinocap_131-72-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1598</td>
+<td>PLA: A_Metrafenona_220899-03-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1599</td>
+<td>PLA: A_Oxatiapiprolin_1003318-67-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1600</td>
+<td>PLA: A_Proquinazida_189278-12-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1601</td>
+<td>PLA: A_Spiroxamina_118134-30-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1602</td>
+<td>PLA: A_Teflutrina_79538-32-2</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1603</td>
+<td>PLA: A_Tiencarbazona metil_317815-83-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1604</td>
+<td>PLA: A_Ditianona_3347-22-6</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1605</td>
+<td>PLA: A_Metaldehido_108-62-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1606</td>
+<td>PLA: A_Sulfato cuprocálcico_8011-63-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1607</td>
+<td>PLA: A_Amisulbrom_348635-87-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1608</td>
+<td>PLA: A_Carfentrazona-etil_128639-02-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1609</td>
+<td>PLA: A_Flupiradifurona_951659-40-8</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1610</td>
+<td>PLA: A_Piraflufen-etil_129630-19-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1611</td>
+<td>PLA: NA_Famoxadona_131807-57-3</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1612</td>
+<td>PLA: NA_Haloxifop_69806-34-4</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1613</td>
+<td>PLA: NA_Haloxifop-P (Haloxifop-R)_95977-29-0 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1614</td>
+<td>PLA: NA_Clofentezin_74115-24-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1615</td>
+<td>PLA: NA_2,4-dinitrofenol (2,4-DNP)_51-28-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1616</td>
+<td>MET: 4-nitrofenol_100-02-7</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1617</td>
+<td>PLA: A_Formetanato_22259-30-9</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1618</td>
+<td>PLA: NA_Triclosan_3380-34-5</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1619</td>
+<td>PLA: A_Acetato de (E,Z)-7,9-dodecadienilo_54364-62-4 </td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>1620</td>
+<td>PLA: A_Mandestrobin_173662-97-0</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>1621</td>
+<td>MET: Ácido Trifluoracético (TFA)_76-05-1</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaParU">
+<td>4000</td>
+<td>Falta de agua</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="celdaImPar">
+<td>700</td>
+<td>Actividad beta total</td>
+<td>Sin datos en SINAC</td>
+<td></td>
+<td></td>
+<td></td></tr></tbody></table>	</div>	</div>	</div>	</fieldset>	
+		
+	</fieldset>
+	<div class="margin_bottom_10">&nbsp;</div>
+					</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+
+	</div>
+
+</div>
+</div>	</div>	</form>
+
+	<div id="bloqueAccionContenidoU">
+		<a href="/CiudadanoWeb/ciudadano/informacionRedes.do" accesskey="V" class="button">Volver</a>	<a href="/CiudadanoWeb/ciudadano/inicioCiudadanoAction.do" accesskey="S" class="button">Salir</a>	</div>
+</div>
+</div>
+	</div>	</div>	</div>	
+
+
+	<div id="sinac_footer">
+		
+		<div class="margin_bottom_10"></div>
+		Copyright &copy; Sat Nov 28 20:24:45 CET 2026 Ministerio de Sanidad&nbsp;&nbsp;&nbsp;
+		<br/>
+<!-- 		<a href="http://validator.w3.org/check?uri=referer"><img style="border:0;width:72px;" src="http://www.w3.org/Icons/valid-xhtml10" alt="XHTML 1.0 Transitional" width="48"  vspace="0" border="0" /></a> -->
+<!-- 		<a href="http://jigsaw.w3.org/css-validator/check/referer"><img style="border:0;width:72px;height:26px" src="http://jigsaw.w3.org/css-validator/images/vcss" alt="CSS Valido" /></a> -->
+		
+		<div class="margin_bottom_20">&nbsp;</div>
+	</div>
+
+</div> <!-- FIN contenedor -->	<!-- </div>-->
+</body>
+</html>

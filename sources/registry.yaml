@@ -1,0 +1,203 @@
+# Data Sources by country.
+# For each country, list the platforms that publish drinking-water quality data.
+# Only `name` and `url` are needed; `notes` is free text (access method, coverage, quirks).
+# A platform listed here is a candidate Source; it becomes a Source once it has an Adapter.
+#
+#   platforms:
+#     - name: Platform name
+#       url: https://...
+#       notes: optional
+
+- country: Albania
+  iso: AL
+  platforms: []
+
+- country: Andorra
+  iso: AD
+  platforms: []
+
+- country: Austria
+  iso: AT
+  platforms: []
+
+- country: Belarus
+  iso: BY
+  platforms: []
+
+- country: Belgium
+  iso: BE
+  platforms: []
+
+- country: Bosnia and Herzegovina
+  iso: BA
+  platforms: []
+
+- country: Bulgaria
+  iso: BG
+  platforms: []
+
+- country: Croatia
+  iso: HR
+  platforms: []
+
+- country: Cyprus
+  iso: CY
+  platforms: []
+
+- country: Czechia
+  iso: CZ
+  platforms: []
+
+- country: Denmark
+  iso: DK
+  platforms: []
+
+- country: Estonia
+  iso: EE
+  platforms: []
+
+- country: Finland
+  iso: FI
+  platforms: []
+
+- country: France
+  iso: FR
+  platforms:
+    - name: "Hub'eau – API Qualité de l'eau potable"
+      url: https://hubeau.eaufrance.fr/page/api-qualite-eau-potable
+      notes: "REST API per commune / distribution unit (UDI). Parameter coverage not yet checked."
+
+- country: Germany
+  iso: DE
+  platforms: []
+
+- country: Greece
+  iso: GR
+  platforms: []
+
+- country: Hungary
+  iso: HU
+  platforms: []
+
+- country: Iceland
+  iso: IS
+  platforms: []
+
+- country: Ireland
+  iso: IE
+  platforms: []
+
+- country: Italy
+  iso: IT
+  platforms: []
+
+- country: Kosovo
+  iso: XK
+  platforms: []
+
+- country: Latvia
+  iso: LV
+  platforms: []
+
+- country: Liechtenstein
+  iso: LI
+  platforms: []
+
+- country: Lithuania
+  iso: LT
+  platforms: []
+
+- country: Luxembourg
+  iso: LU
+  platforms: []
+
+- country: Malta
+  iso: MT
+  platforms: []
+
+- country: Moldova
+  iso: MD
+  platforms: []
+
+- country: Monaco
+  iso: MC
+  platforms: []
+
+- country: Montenegro
+  iso: ME
+  platforms: []
+
+- country: Netherlands
+  iso: NL
+  platforms: []
+
+- country: North Macedonia
+  iso: MK
+  platforms: []
+
+- country: Norway
+  iso: NO
+  platforms: []
+
+- country: Poland
+  iso: PL
+  platforms: []
+
+- country: Portugal
+  iso: PT
+  platforms: []
+
+- country: Romania
+  iso: RO
+  platforms: []
+
+- country: Russia
+  iso: RU
+  platforms: []
+
+- country: San Marino
+  iso: SM
+  platforms: []
+
+- country: Serbia
+  iso: RS
+  platforms: []
+
+- country: Slovakia
+  iso: SK
+  platforms: []
+
+- country: Slovenia
+  iso: SI
+  platforms: []
+
+- country: Spain
+  iso: ES
+  platforms:
+    - name: "SINAC – Sistema de Información Nacional de Aguas de Consumo (Ministerio de Sanidad)"
+      url: https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do
+      notes: "HTML forms, no API. Municipality > Distribution Network > complete analyses (last 10). Bicarbonate only in some analyses."
+
+- country: Sweden
+  iso: SE
+  platforms: []
+
+- country: Switzerland
+  iso: CH
+  platforms: []
+
+- country: Turkey
+  iso: TR
+  platforms: []
+
+- country: Ukraine
+  iso: UA
+  platforms: []
+
+- country: United Kingdom
+  iso: GB
+  platforms: []
+
+- country: Vatican City
+  iso: VA
+  platforms: []

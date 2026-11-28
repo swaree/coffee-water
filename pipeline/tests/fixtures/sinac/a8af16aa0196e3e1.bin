@@ -1,0 +1,891 @@
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es-ES" xml:lang="es-ES">
+<head>		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+	<!--  <meta http-equiv="X-UA-Compatible" content="IE=8" />-->
+	
+<title>
+SINAC - Sistema de Informacion Nacional de Aguas de Consumo
+</title>	<link rel="stylesheet" href="/CiudadanoWeb/estatico/css/sinacV2.css" type="text/css"/>
+<!--[if IE 6]>
+<link rel="stylesheet" href="/CiudadanoWeb/estatico/css/sinacV2_explorer_6.css" type="text/css"/>
+<![endif]-->
+<!--[if IE 7]>
+<link rel="stylesheet" href="/CiudadanoWeb/estatico/css/sinacV2_ie8.css" type="text/css"/>
+<![endif]-->
+<!--[if IE 8]>
+<link rel="stylesheet" href="/CiudadanoWeb/estatico/css/sinacV2_ie8.css" type="text/css"/>
+<![endif]-->	<script type="text/javascript"
+	src="/CiudadanoWeb/estatico/js/ajaxJQuery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript"
+	src="/CiudadanoWeb/estatico/js/informacionDetalleRed/detalleRed.js"></script>
+
+
+	
+</head>
+
+<body>
+<!-- <div id="contenedorOUT">-->
+<div id="contenedor">
+
+	
+
+<div id="cabeceraU">
+	
+	<div id="logoBloque">
+	<h1>
+		<a href='http://www.sanidad.gob.es/' target='_blank' >
+			<img src="../../SinacV2/estatico/images/logoministerio.gif" alt="Ministerio de Sanidad"/>
+		</a>
+	</h1>	
+	</div><!-- logoBloque -->
+	
+
+	<div id="idiomasTituloWebBloque">	
+
+		<div id="tituloWeb">
+		<h1>
+				<a title='Página de inicio de SINAC' href="/CiudadanoWeb/ciudadano/inicioCiudadanoAction.do">
+				<img 
+				src='/CiudadanoWeb/estatico/images/sinac2.png' 
+				alt='Sistema de Información Nacional de Aguas de Consumo'
+				/>
+				</a>
+				<img src='/CiudadanoWeb/estatico/images/tituloweb_OPT2.png' alt='Sistema de Información Nacional de Aguas de Consumo'/>
+				
+		</h1>	
+		
+	
+			
+		</div><!-- tituloWeb -->
+		
+		
+			<div id="idiomasHorizontal">
+		<!--
+		<a href="javascript: void(0);" hreflang="es_ES" xml:lang="es_ES" lang="es_ES">
+					Bienvenidos
+	    -->
+					<!--<img src="/sinac/images/cataluna.gif" alt="Bienvenidos"/>-->
+		<!--
+					</a>	
+		&nbsp;|&nbsp;
+		<a href="javascript: void(0);" hreflang="ca_ES" xml:lang="ca_ES" lang="ca_ES">
+					Benvinguts
+		-->					
+					<!--<img src="/sinac/images/cataluna.gif" alt="Benvinguts"/>-->
+		<!--
+					</a>
+		&nbsp;|&nbsp;
+		<a href="javascript: void(0);" hreflang="eu_ES" xml:lang="eu_ES" lang="eu_ES">
+					OngiEtorri
+		-->
+					<!--<img src="/sinac/images/paisvasco.gif" alt="OngiEtorri"/>-->
+		<!--
+					</a>
+		&nbsp;|&nbsp;
+		<a href="javascript: void(0);" hreflang="gl_ES" xml:lang="gl_ES" lang="gl_ES">
+					Benvidos
+		-->
+					<!--<img src="/sinac/images/galicia.gif" alt="Benvidos"/>-->
+		<!--					
+					</a>
+		-->
+		</div><!-- idiomas -->
+		
+		
+		
+	</div><!-- idiomasTituloWebBloque -->	
+
+		
+
+</div> <!-- fin cabecera -->
+
+
+	
+
+<ul id="bloqueMigasU">
+	<li class="historico"><a
+		href="/CiudadanoWeb/ciudadano/inicioCiudadanoAction.do">Inicio</a> ></li>
+	<li class="historico"><a
+		href="/CiudadanoWeb/ciudadano/informacionAbastecimientoActionDetalleRed.do">Información de un Abastecimiento</a>
+	</li>
+	<a href="/CiudadanoWeb/ciudadano/ayuda.do"
+		id="ayudaFormSolZA"><img alt="Muestra la ayuda"
+		src="../../SinacV2/estatico/images/iconoRojo2.gif" width="23"
+		height="23" /></a>
+</ul>
+
+	<div id="contenedorINNER">
+	<div id="contenido">
+		<div id="contenidoBody">
+			
+
+
+
+
+
+
+<div id="bloqueContenidoSmallRight">
+	<form name="informacionAbastecimientoActionForm" method="post" action="/CiudadanoWeb/ciudadano/detalleBoletin.do" onsubmit="return validateInformacionAbastecimientoActionForm(this);">	<input type="hidden" name="codMunicipio" value="8019" id="codMunicipio">	<input type="hidden" name="codProvincia" value="8" id="codProvincia">	<input type="hidden" name="idBoletin" value="18347749" id="idBoletin"> <input type="hidden" name="idRed" value="68" id="idRed"> <input type="hidden" name="denProvincia" value="" id="denProvincia">	<input type="hidden" name="denComunidad" value="" id="denComunidad">	<input type="hidden" name="denMunicipio" value="" id="denMunicipio">	<input type="hidden" name="denRed" value="" id="denRed">	<input type="hidden" name="provinciaMapa" value="" id="provinciaMapa">
+		<div class="bloqueContenidoCampos">
+
+			<div class="bloqueTabla">
+				<fieldset class="bloqueFieldsetU">
+					<legend> &gt; 	&gt;  &gt;   &gt; C&oacute;digo: 18347749</legend>
+					<div id="bloqueTablaListado_red" class="bloqueTablaListado">
+						<div id="bloqueTabla_red" class="bloqueTabla">
+							<table>
+							<caption></caption>
+							<th colspan="2" id="detalleBoletin"></th>
+								<tr>
+									<td style="width: 30%">Red</td>
+									<td>BARCELONA (ZONA D)</td>	</tr>	<tr>	<td>Punto de muestreo</td>	<td>211</td>	</tr>	<tr>	<td>Municipio</td>	<td></td>	</tr>	<tr>	<td>Zona abastecimiento</td>	<td>ZS ZONA D (BAIX LLOBREGAT/BARCELONÈS)</td>	</tr>	<tr>	<td>Fecha de toma</td>	<td>01/06/2026 12:40</td>	</tr>	<tr>	<td>Tipo de Boletin</td>	<td>Autocontrol</td>	</tr>	<tr>	<td>Tipo de analisis</td>	<td>Análisis completo</td>	</tr>	<tr>	<td>Laboratorio/s</td>	<td>	LABORATORI D&#039;AIGÜES DE BARCELONA	<br />	</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</fieldset>
+			</div>
+			<div class="margin_bottom_10">&nbsp;</div>
+			<fieldset class="bloqueFieldsetU">
+				<legend>Calificacion de la muestra</legend>
+				<div class="bloqueLinea">
+					<div class="bloqueCampo campoSinLabel">
+						<label class="negrita">AGUA APTA PARA EL CONSUMO</label>
+					</div>
+				</div>
+			<div class="margin_bottom_10">&nbsp;</div>
+			
+			<fieldset class="bloqueFieldsetU">
+				<legend>Parametros Obligatorios</legend>
+					
+					<div id="bloqueTablaListado_red" class="bloqueTablaListado">
+						<div id="bloqueTabla_red" class="bloqueTabla">
+							<div class="datosAjax">
+								<div class="datosAjax">
+									<table id="rowIndic" class="tablaCss">
+									<caption></caption>
+										<thead>
+											<tr>
+												<th id="parametroOblig">Parámetro</th>
+												<th id="valorCuantificadoOblig">Valor cuantificado</th>
+												<th id="unidadOblig">Unidad</th>	</tr>	</thead>	<tbody>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Acrilamida (CAS 79-06-01)</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Aluminio</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Amonio</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">mg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Antimonio</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Arsénico</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Bacterias coliformes</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">UFC/100 ml</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Benceno (CAS 71-43-2)</td>				
+														<td class="negrita">0.0</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Benzo(a)pireno (CAS 50-32-8)</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Bisfenol a (CAS 80-05-7)</td>				
+														<td class="negrita">0.0</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Boro</td>				
+														<td class="negrita">0.1</td>		
+												<td class="negrita">mg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Bromato</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Cadmio</td>				
+														<td class="negrita">0.0</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Cianuro total</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Clorato</td>				
+														<td class="negrita">0.15</td>		
+												<td class="negrita">mg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Clorito</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">mg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Cloro combinado residual</td>				
+														<td class="negrita">0.0</td>		
+												<td class="negrita">mg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Cloro libre residual</td>				
+														<td class="negrita">0.7</td>		
+												<td class="negrita">mg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Cloruro</td>				
+														<td class="negrita">175</td>		
+												<td class="negrita">mg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Cloruro de Vinilo (CAS 75-01-4)</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Clostridium perfringens (incluidas las esporas)</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">UFC/100 ml</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Cobre</td>				
+														<td class="negrita">0.0</td>		
+												<td class="negrita">mg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Colifagos somáticos</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">UFC/100 ml</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Color</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">mg Pt-Co/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Conductividad</td>				
+														<td class="negrita">1047</td>		
+												<td class="negrita">µS/cm a 20ºC</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Cromo total</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Enterococo</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">NMP/100ml</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Epiclorhidrina (CAS 106-89-8)</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Escherichia coli</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">UFC/100 ml</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Fluoruro</td>				
+														<td class="negrita">0.0</td>		
+												<td class="negrita">mg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Hierro</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Indice de Langelier</td>				
+														<td class="negrita">0.5</td>		
+												<td class="negrita">Unidades pH</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Manganeso</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Mercurio</td>				
+														<td class="negrita">0.0</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Níquel</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Nitrato</td>				
+														<td class="negrita">7</td>		
+												<td class="negrita">mg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Nitritos</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">mg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Olor</td>				
+														<td class="negrita">2</td>		
+												<td class="negrita">In. Dil.</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PH</td>				
+														<td class="negrita">7.7</td>		
+												<td class="negrita">Unidades pH</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Plomo</td>				
+														<td class="negrita">0.0</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Recuento de colonias a 22ºC</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">UFC/1 ml</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Sabor</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">In. Dil.</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Selenio</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Sodio</td>				
+														<td class="negrita">105</td>		
+												<td class="negrita">mg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Sulfato</td>				
+														<td class="negrita">108</td>		
+												<td class="negrita">mg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Suma total Plaguicidas</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Suma 2 Tricloroeteno + Tetracloroeteno</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Suma 20 PFAs</td>				
+														<td class="negrita">0.01</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Suma 4 Hidrocarburos Policíclicos Aromáticos (HPA)</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Suma 4 Trihalometanos (THM)</td>				
+														<td class="negrita">61</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Suma 5 AHAs</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Turbidez</td>				
+														<td class="negrita">0.0</td>		
+												<td class="negrita">UNF</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Uranio</td>				
+														<td class="negrita">1</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">1,2-Dicloroetano (CAS 107-06-2)</td>				
+														<td class="negrita">0.0</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Carbono Orgánico total</td>				
+														<td class="negrita">0.0</td>		
+												<td class="negrita">mg/L</td>		</tbody>	</table>	</div>	</div>	</div>	</div>		</fieldset>	
+			<div class="margin_bottom_10">&nbsp;</div>
+			<fieldset class="bloqueFieldsetU">
+				<legend>Parametros opcionales</legend>
+					
+					<div id="bloqueTablaListado_red" class="bloqueTablaListado">
+						<div id="bloqueTabla_red" class="bloqueTabla">
+							<div class="datosAjax">
+								<table id="rowIndic" class="tablaCss">
+								<caption></caption>
+										<thead>
+											<tr>
+												<th id="parametroOOpc">Parámetro</th>
+												<th id="valorCuantificadoOOpc">Valor cuantificado</th>
+												<th id="unidadOpc">Unidad</th>	</tr>	</thead>	<tbody>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Tricloroeteno CAS 79-01-6</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: A_Bentazona_25057-89-0 </td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Ácido perfluorobutanosulfónico (PFBS) CAS: 375-73-5</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: NA_Carbendazima_10605-21-7</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: NA_Isoproturon_34123-59-6</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: A_Metalaxil_57837-19-1</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: NA_Simazina_122-34-9</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: A_Piraclostrobin_175013-18-0</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: NA_Isoprocarb_2631-40-5</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Ácido perfluorobutanoico (PFBA) CAS: 375-22-4</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: A_Metamitrona_ 41394-05-2 </td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: NA_Dimetoate o Fosfamidon_60-51-5</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Ácido perfluorooctanoico PFOA CAS 335-67-1 </td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: NA_Carbofurano_1563-66-2</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Ácido perfluorohexanoico (PFHxA) CAS: 307-24-4</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: NA_Quizalofop etil_76578-14-8</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: A_Trifloxistrobina_141517-21-7 </td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Cloroformo CAS 67-66-3</td>				
+														<td class="negrita">0</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Ácido perfluoroundecano sulfónico (PFUnS) CAS: 749786-16-1</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: A_Diflufenican_83164-33-4</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: A_Terbutilazina_5915-41-3 </td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: A_Metazacloro_67129-08-2 </td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: A_Iprovalicarb_140923-17-7 </td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: A_Pirimetanil_53112-28-0 </td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">MET: Atrazina desisopropil o desisopropil atrazina_1007-28-9</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Ácido perfluoroheptanoico (PFHpA) CAS: 375-85-9</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Ácido perfluoroheptano sulfónico (PFHpS) CAS: 375-92-8</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: NA_Metiocarb_2032-65-7</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Benzo(b)fluoranteno CAS 205-99-2</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Ácido perfluorotridecanoico (PFTrDA) CAS: 72629-94-8</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Dibromoclorometano CAS 124-48-1</td>				
+														<td class="negrita">13</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Calcio</td>				
+														<td class="negrita">94</td>		
+												<td class="negrita">mg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: NA_Propacloro_1918-16-7</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: NA_Carbaril_63-25-2</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: A_Tebuconazol_107534-96-3 </td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Ácido perfluorohexanosulfónico (PFHxS) CAS: 355-46-4 </td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Ácido perfluorododecanoico (PFDoDA) CAS: 307-55-1</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: NA_Diazinon_333-41-5</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: A_Azoxistrobina_131860-33-8</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Dureza Total (CaCO3)</td>				
+														<td class="negrita">334</td>		
+												<td class="negrita">mg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: NA_Propiconazol_60207-90-1</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: A_Kresoxim metil_143390-89-0 </td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">MET: Terbutilazina desetil o Desetil terbutilazina_30125-63-4</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Ácido perfluorononanoico PFNA CAS 375-95-1</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: A_Clorotoluron o clortoluron_15545-48-9 </td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Ácido perfluorotridecano sulfónico (PFTris) CAS: -</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: NA_Imidacloprid_138261-41-3</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Bromodiclorometano CAS 75-27-4</td>				
+														<td class="negrita">1</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: NA_Metolacloro_51218-45-2</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Ácido perfluorododecano sulfónico (PFDoS) CAS: 79780-39-5</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Benzo(ghi)perileno CAS 191-24-2</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Ácido perfluoroundecanoico (PFUnDA) CAS: 2058-94-8</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Bromoformo CAS 75-25-2</td>				
+														<td class="negrita">46</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: NA_Propazina_139-40-2</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Ácido perfluoropentanoico (PFPeA) CAS: 2706-90-3</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: NA_Linuron_330-55-2</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: A_Boscalida_188425-85-6</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: NA_Clorfenvinfos_470-90-6</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: A_Imazalil_35554-44-0</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">MET: Atrazina desetil o Desetil atrazina_6190-65-4</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: A_Hexitiazox_78587-05-0</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Ácido perfluoropentanosulfónico (PFPeS) CAS: 2706-91-4</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: A_Acetamiprid_135410-20-7</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Benzo(k)fluoranteno CAS 207-08-9</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">MET: Metolacloro ESA_171118-09-5</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: A_Tiabendazol_148-79-8</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Acido perfluorodecano sulfónico (PFDS) CAS: 335-77-3</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Tetracloroeteno CAS 127-18-4</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Magnesio</td>				
+														<td class="negrita">24</td>		
+												<td class="negrita">mg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Ácido perfluorooctanosulfónico PFOS CAS 1763-23-1</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: NA_Atrazina_1912-24-9</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Ácido perfluorononanosulfónico (PFNS) CAS: 68259-12-1</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: NA_Cibutrina_28159-98-0 </td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: NA_Diuron_330-54-1</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: NA_Terbutrina_886-50-0</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Indeno(1,2,3-cd)pireno CAS 193-39-5</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: NA_Propoxur_114-26-1</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">Potasio</td>				<td class=colorNoConformidad>17</td>			
+												<td class="negrita">mg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">PLA: A_Metsulfuron metil_74223-64-6 </td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>				
+														<tr class="celdaParU">
+														
+												<td class="negrita">PLA: NA_Metabenztiazuron_18691-97-9</td>				
+														<td class="negrita">0.00</td>		
+												<td class="negrita">µg/L</td>			
+														<tr class="celdaImPar">
+															
+												<td class="negrita">Ácido perfluorodecanoico (PFDA) CAS: 335-76-2</td>				
+														<td class="negrita">0.000</td>		
+												<td class="negrita">µg/L</td>		</tbody>	</table>	</div>	</div>	</div>	
+			</fieldset>
+			
+
+			</fieldset>
+			<div class="margin_bottom_10">&nbsp;</div>
+				</div>	</form>
+
+	<div id="bloqueAccionContenidoU">
+		<a href="/CiudadanoWeb/ciudadano/informacionAbastecimientoActionDetalleRed.do" accesskey="V" class="button">Volver</a>	<a href="/CiudadanoWeb/ciudadano/inicioCiudadanoAction.do" accesskey="S" class="button">Salir</a>	</div>
+</div>
+	</div>	</div>	</div>	
+
+
+	<div id="sinac_footer">
+		
+		<div class="margin_bottom_10"></div>
+		Copyright &copy; Sat Nov 28 20:25:21 CET 2026 Ministerio de Sanidad&nbsp;&nbsp;&nbsp;
+		<br/>
+<!-- 		<a href="http://validator.w3.org/check?uri=referer"><img style="border:0;width:72px;" src="http://www.w3.org/Icons/valid-xhtml10" alt="XHTML 1.0 Transitional" width="48"  vspace="0" border="0" /></a> -->
+<!-- 		<a href="http://jigsaw.w3.org/css-validator/check/referer"><img style="border:0;width:72px;height:26px" src="http://jigsaw.w3.org/css-validator/images/vcss" alt="CSS Valido" /></a> -->
+		
+		<div class="margin_bottom_20">&nbsp;</div>
+	</div>
+
+</div> <!-- FIN contenedor -->	<!-- </div>-->
+</body>
+</html>

@@ -1,0 +1,33 @@
+# Test-only Water Target. No real network in the recorded fixtures sits inside SCAA 2009
+# (Spanish waters with a usable Report are all hard), so this file spans the Valencia
+# networks' measured values to exercise Partially Compliant with real data.
+id: hard-water-test
+name: Hard water test target
+edition: 2026
+
+citations:
+  - role: primary
+    text: "Test fixture for the Coffee Water pipeline; not a published recommendation."
+    verified: true
+
+limits:
+  - quantity: general_hardness
+    min: 300
+    max: 500
+    ideal: 400
+    as_stated: "Test range"
+  - quantity: alkalinity
+    min: 150
+    max: 250
+    as_stated: "Test range"
+  - quantity: tds
+    min: 100
+    max: 1000
+    as_stated: "Test range"
+  - quantity: ph
+    min: 7.0
+    max: 8.0
+    as_stated: "Test range"
+
+target_values: []
+excluded: []

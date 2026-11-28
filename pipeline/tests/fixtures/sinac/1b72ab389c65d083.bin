@@ -1,0 +1,1438 @@
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es-ES" xml:lang="es-ES">
+<head>		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+	<!--  <meta http-equiv="X-UA-Compatible" content="IE=8" />-->
+	
+<title>
+SINAC - Sistema de Informacion Nacional de Aguas de Consumo
+</title>	<link rel="stylesheet" href="/CiudadanoWeb/estatico/css/sinacV2.css" type="text/css"/>
+<!--[if IE 6]>
+<link rel="stylesheet" href="/CiudadanoWeb/estatico/css/sinacV2_explorer_6.css" type="text/css"/>
+<![endif]-->
+<!--[if IE 7]>
+<link rel="stylesheet" href="/CiudadanoWeb/estatico/css/sinacV2_ie8.css" type="text/css"/>
+<![endif]-->
+<!--[if IE 8]>
+<link rel="stylesheet" href="/CiudadanoWeb/estatico/css/sinacV2_ie8.css" type="text/css"/>
+<![endif]-->	<script type="text/javascript" src="/CiudadanoWeb/estatico/js/ajaxJQuery/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="/CiudadanoWeb/estatico/js/informacionabastecimiento/cargarCampos.js"></script>
+<script type="text/javascript" src="/CiudadanoWeb/estatico/js/informacionabastecimiento/informacionabstecimiento.js"></script>
+
+<!--  Esto es para la pagina JSP de Informes Tecnicos lo pongo aqui, 
+debido a que en la configuracion de tiles, la parte de js, la resuelven 
+haciendo referencia a la jsp de js_informacionAbastecimiento.jsp , en 
+lugar de crearse una nueva para informesTecnicos -->
+<script type="text/javascript" src="/CiudadanoWeb/estatico/js/ajaxJQuery/jquery.displaytag-ajax-1.2.js"></script>
+	<script type="text/javascript">
+	$( function(){
+		   $("#displayTagDiv").displayTagAjax();
+		});
+	</script>
+	
+</head>
+
+<body>
+<!-- <div id="contenedorOUT">-->
+<div id="contenedor">
+
+	
+
+<div id="cabeceraU">
+	
+	<div id="logoBloque">
+	<h1>
+		<a href='http://www.sanidad.gob.es/' target='_blank' >
+			<img src="../../SinacV2/estatico/images/logoministerio.gif" alt="Ministerio de Sanidad"/>
+		</a>
+	</h1>	
+	</div><!-- logoBloque -->
+	
+
+	<div id="idiomasTituloWebBloque">	
+
+		<div id="tituloWeb">
+		<h1>
+				<a title='Página de inicio de SINAC' href="/CiudadanoWeb/ciudadano/inicioCiudadanoAction.do">
+				<img 
+				src='/CiudadanoWeb/estatico/images/sinac2.png' 
+				alt='Sistema de Información Nacional de Aguas de Consumo'
+				/>
+				</a>
+				<img src='/CiudadanoWeb/estatico/images/tituloweb_OPT2.png' alt='Sistema de Información Nacional de Aguas de Consumo'/>
+				
+		</h1>	
+		
+	
+			
+		</div><!-- tituloWeb -->
+		
+		
+			<div id="idiomasHorizontal">
+		<!--
+		<a href="javascript: void(0);" hreflang="es_ES" xml:lang="es_ES" lang="es_ES">
+					Bienvenidos
+	    -->
+					<!--<img src="/sinac/images/cataluna.gif" alt="Bienvenidos"/>-->
+		<!--
+					</a>	
+		&nbsp;|&nbsp;
+		<a href="javascript: void(0);" hreflang="ca_ES" xml:lang="ca_ES" lang="ca_ES">
+					Benvinguts
+		-->					
+					<!--<img src="/sinac/images/cataluna.gif" alt="Benvinguts"/>-->
+		<!--
+					</a>
+		&nbsp;|&nbsp;
+		<a href="javascript: void(0);" hreflang="eu_ES" xml:lang="eu_ES" lang="eu_ES">
+					OngiEtorri
+		-->
+					<!--<img src="/sinac/images/paisvasco.gif" alt="OngiEtorri"/>-->
+		<!--
+					</a>
+		&nbsp;|&nbsp;
+		<a href="javascript: void(0);" hreflang="gl_ES" xml:lang="gl_ES" lang="gl_ES">
+					Benvidos
+		-->
+					<!--<img src="/sinac/images/galicia.gif" alt="Benvidos"/>-->
+		<!--					
+					</a>
+		-->
+		</div><!-- idiomas -->
+		
+		
+		
+	</div><!-- idiomasTituloWebBloque -->	
+
+		
+
+</div> <!-- fin cabecera -->
+
+
+	
+
+<ul id="bloqueMigasU">	
+	<li class="historico">
+		<a href="/CiudadanoWeb/ciudadano/inicioCiudadanoAction.do" >Inicio</a>	>  
+	</li>
+	<li class="historico">
+		Información de un Abastecimiento
+	</li>	
+	<a href="/CiudadanoWeb/ciudadano/ayuda.do" id="ayudaFormSolZA"><img alt="Muestra la ayuda" src="../../SinacV2/estatico/images/iconoRojo2.gif" width="23" height="23" /></a>
+</ul>
+
+	<div id="contenedorINNER">
+	<div id="contenido">
+		<div id="contenidoBody">
+			
+
+
+
+
+<div id="bloqueContenidoSmallRight">
+	<form id="informacionAbastecimientoActionForm" method="post" action="/CiudadanoWeb/ciudadano/informacionRedes.do" onsubmit="return validateInformacionAbastecimientoActionForm(this);">	<input type="hidden" name="provinciaMapa" value="" id="provinciaMapa" />
+		<div id="bloqueContenidoCamposU">
+			<div id="errores">
+				
+			</div>
+			<fieldset class="bloqueFieldsetU">
+				<legend>
+					Criterios de Búsqueda
+				</legend>
+				<div class="contenedor_central">
+					<div class="column_izqS">
+					<div class="bloqueLinea">
+							<div class="bloqueCampo">
+								<label for="codProvincia" class="campoUnico" style="text-align: left;font-size:12px;"><legend>CONSULTA POR MUNICIPIO</legend></label>	
+							</div>
+						</div>
+						<div class="bloqueLinea">
+							<div class="bloqueCampo">
+								<label for="codComunidad" class="campoPrimero"
+									style="text-align: left;">(*)CCAA</label>	<select name="codComunidad" tabindex="30" id="codComunidad" class="selectMedio"><option value="">Seleccione</option>	<option value="1">01 Andalucía</option>
+<option value="2">02 Aragón</option>
+<option value="3">03 Asturias, Principado de</option>
+<option value="4">04 Balears, Illes</option>
+<option value="5">05 Canarias</option>
+<option value="6">06 Cantabria</option>
+<option value="8">07 Castilla y León</option>
+<option value="7">08 Castilla - La Mancha</option>
+<option value="9">09 Cataluña</option>
+<option value="10">10 Comunitat Valenciana</option>
+<option value="11">11 Extremadura</option>
+<option value="12">12 Galicia</option>
+<option value="13">13 Madrid, Comunidad de</option>
+<option value="14">14 Murcia, Región de</option>
+<option value="15">15 Navarra, Com. Foral de</option>
+<option value="16">16 País Vasco</option>
+<option value="17">17 Rioja, La</option>
+<option value="18">18 Ceuta</option>
+<option value="19">19 Melilla</option></select>
+							</div>
+						</div>
+						<div class="bloqueLinea">
+							<div class="bloqueCampo">
+								<label for="codProvincia" class="campoPrimero"
+									style="text-align: left;">(*)Provincia</label>	<select name="codProvincia" tabindex="10" id="codProvincia" class="selectMedio"><option value="">Seleccione</option></select>
+							</div>
+						</div>
+						<div class="bloqueLinea">
+							<div class="bloqueCampo">
+								<label for="codMunicipio" class="campoPrimero"
+									style="text-align: left;">(*)Municipio</label>	<select name="codMunicipio" tabindex="20" id="codMunicipio" class="selectMedioLargo"><option value="">Seleccione</option></select>
+							</div>
+						</div>
+
+
+						<div class="margin_bottom_20">&nbsp;</div>
+					</div>
+					<div class="column_der">
+					<div class="bloqueLinea">
+							<div class="bloqueCampo">
+								<label for="codProvincia" class="campoUnico" style="text-align: left;font-size:12px;"><legend>CONSULTA POR PROVINCIA</legend></label>	
+							</div>
+						</div>
+						<div class="bloqueLinea">
+							<div class="bloqueCampo">
+								<img alt="Mapa de Espa�a"
+									src="../../CiudadanoWeb/estatico/images/mapacomunidad.gif"
+									border="0" usemap="#Map" />
+								<map name="Map">
+
+									<area shape="poly"
+										coords="56,26,51,14,59,9,70,9,80,10,92,11,100,14,105,17,87,24"
+										href="javascript:eleccionMapa('33')" alt="Asturias">
+									<area shape="poly"
+										coords="169,22,160,31,154,42,164,48,170,53,169,58,178,57,179,48,183,41,187,35,188,31,182,26"
+										href="javascript:eleccionMapa('31')" alt="Navarra">
+									<area shape="poly"
+										coords="107,17,100,25,111,25,120,34,120,25,126,21,136,18,120,16"
+										href="javascript:eleccionMapa('39')" alt="Cantabria">
+									<area shape="poly"
+										coords="139,41,140,50,144,57,154,54,161,54,164,59,167,51,157,44,147,41"
+										href="javascript:eleccionMapa(26)" alt=" Rioja(La)">
+									<area shape="poly"
+										coords="129,85,132,90,128,95,134,99,137,104,137,113,130,116,122,119,122,113,117,110,112,110,107,111,104,108,110,98,120,93,123,86"
+										href="javascript:eleccionMapa('28')" alt="Madrid">
+									<area shape="poly"
+										coords="174,199,180,195,191,192,195,185,190,181,187,171,187,164,183,159,178,159,177,164,174,167,172,169,165,170,163,174,161,177,164,181,166,186,167,191,169,196"
+										href="javascript:eleccionMapa(30)" alt="Murcia">
+									<area shape="poly"
+										coords="245,127,303,95,325,114,307,136,279,153,249,161,232,148"
+										href="javascript:eleccionMapa(7)" alt="Balears(Illes)">
+									<area shape="poly" coords="86,257,91,262,99,261,93,256"
+										href="javascript:eleccionMapa(51)" alt="Ceuta">
+									<area shape="rect" coords="175,265,185,275"
+										href="javascript:eleccionMapa(52)" alt="Melilla">
+									<area shape="poly"
+										coords="160,181,164,185,166,193,170,199,172,203,168,210,162,216,153,216,144,217,139,215,140,209,144,202,151,196,156,188"
+										href="javascript:eleccionMapa(4)" alt="Almer&iacute;a">
+									<area shape="poly"
+										coords="58,217,60,211,66,213,75,211,84,209,91,208,89,214,84,216,80,220,81,224,84,229,82,235,76,238,70,232,63,229,61,223"
+										href="javascript:eleccionMapa(11)" alt="C&aacute;diz">
+									<area shape="poly"
+										coords="95,203,92,196,87,191,87,181,80,173,80,164,92,155,109,167,111,177,113,186,115,193,111,197,103,200"
+										href="javascript:eleccionMapa(14)" alt="C&oacute;rdoba">
+									<area shape="poly"
+										coords="113,198,120,196,130,193,142,189,147,181,155,178,157,184,154,193,148,199,141,204,139,209,134,216,125,217,120,213,113,210,110,205"
+										href="javascript:eleccionMapa(18)" alt="Granada">
+									<area shape="poly"
+										coords="35,198,34,191,34,186,37,179,43,177,46,171,51,174,57,176,62,178,64,182,59,185,55,188,59,193,59,199,59,206,57,210,51,207"
+										href="javascript:eleccionMapa(21)" alt="Huelva">
+									<area shape="poly"
+										coords="113,167,121,167,130,165,139,165,149,163,152,169,149,177,143,183,137,189,125,192,117,192,113,183,112,175"
+										href="javascript:eleccionMapa(23)" alt="Ja&eacute;n">
+									<area shape="poly"
+										coords="85,229,82,222,89,216,91,208,98,203,110,200,110,207,113,211,118,213,118,217,112,219,103,221,96,224,90,226"
+										href="javascript:eleccionMapa(29)" alt="M&aacute;laga">
+									<area shape="poly"
+										coords="56,188,64,184,69,177,73,174,79,175,84,179,87,184,88,190,89,195,92,198,95,202,90,206,83,208,75,210,67,211,61,210,59,204,57,194"
+										href="javascript:eleccionMapa(41)" alt="Sevilla">
+									<area shape="poly"
+										coords="188,35,189,45,189,51,190,57,195,60,199,65,204,70,209,74,216,74,217,68,218,62,223,54,223,47,223,40,220,35,209,35,198,34,191,32"
+										href="javascript:eleccionMapa(22)" alt="Huesca">
+									<area shape="poly"
+										coords="214,86,206,82,198,78,192,83,184,83,177,87,175,91,173,97,171,102,172,107,174,111,182,112,185,114,190,116,196,111,201,105,204,100,208,95,213,95,214,88"
+										href="javascript:eleccionMapa(44)" alt="Teruel">
+									<area shape="poly"
+										coords="186,37,183,43,180,48,180,54,180,58,175,60,170,61,169,66,166,72,165,79,169,85,177,86,183,82,188,82,192,79,197,78,202,78,207,81,214,82,216,77,209,74,205,69,202,65,197,61,194,57,193,50,192,45,190,41"
+										href="javascript:eleccionMapa(50)" alt="Zaragoza">
+									<area shape="poly"
+										coords="263,269,263,259,267,251,277,247,283,244,293,236,299,233,307,228,314,224,321,218,329,215,335,221,333,232,333,239,333,247,333,255,333,259,331,263,323,269,315,272,305,272,292,272,282,272,273,272"
+										href="javascript:eleccionMapa(35)" alt="Las Palmas">
+									<area shape="poly"
+										coords="215,225,225,225,238,225,248,226,257,233,264,239,268,246,269,250,265,255,259,260,255,264,249,268,239,270,226,270,220,271,213,271,207,271,204,265,204,257,204,251,204,242,204,237,204,232,209,228"
+										href="javascript:eleccionMapa(38)"
+										alt="Santa Cruz de Tenerife">
+									<area shape="poly"
+										coords="151,141,161,141,169,139,178,137,185,137,185,144,185,149,188,152,189,155,184,158,179,157,176,162,174,168,167,170,164,171,162,172,160,176,156,174,154,168,150,164,150,159,150,154,146,150,148,145"
+										href="javascript:eleccionMapa(2)" alt="Albacete">
+									<area shape="poly"
+										coords="127,136,136,136,142,135,147,136,148,139,149,143,146,147,147,152,150,159,149,164,142,165,133,165,127,166,118,167,113,167,107,166,103,161,97,156,95,155,97,147,97,142,100,139,103,135,110,132,115,130,120,133"
+										href="javascript:eleccionMapa(13)" alt="Ciudad Real">
+									<area shape="poly"
+										coords="147,105,154,102,159,97,165,98,169,102,173,107,178,110,179,116,184,117,184,124,183,127,176,131,176,137,169,137,159,139,152,139,149,137,148,136,143,131,142,126,142,122,141,118,139,111,144,108"
+										href="javascript:eleccionMapa(16)" alt="Cuenca">
+									<area shape="poly"
+										coords="129,83,134,79,141,79,147,80,152,84,155,85,161,85,166,85,172,86,175,91,173,95,173,100,171,102,168,100,162,97,158,99,151,102,149,106,145,109,139,113,137,110,135,104,134,99,132,97,129,96,131,90,132,87"
+										href="javascript:eleccionMapa(19)" alt="Guadalajara">
+									<area shape="poly"
+										coords="87,114,95,115,98,112,105,111,111,112,118,111,120,113,123,118,125,118,135,116,139,116,141,121,141,127,144,133,147,137,139,136,132,136,123,136,116,131,107,132,103,134,100,131,94,131,90,126,89,122,88,119"
+										href="javascript:eleccionMapa(45)" alt="Toledo">
+									<area shape="poly"
+										coords="105,108,98,110,91,112,85,112,81,108,77,108,80,104,86,99,90,94,92,90,92,82,97,83,101,83,102,88,105,91,107,95,109,96,109,101"
+										href="javascript:eleccionMapa(5)" alt="Avila">
+									<area shape="poly"
+										coords="135,22,130,23,125,24,123,30,123,34,116,37,112,42,112,50,116,55,119,58,118,63,120,71,125,71,131,66,138,62,141,57,141,51,139,42,142,38,140,34,139,30,143,26,140,22"
+										href="javascript:eleccionMapa(9)" alt="Burgos">
+									<area shape="poly"
+										coords="56,47,62,51,71,51,77,52,85,56,86,51,94,51,97,43,98,32,101,25,103,19,93,22,83,24,76,26,71,26,62,28,59,28,56,30,52,34,52,37,56,42"
+										href="javascript:eleccionMapa(24)" alt="Le&oacute;n">
+									<area shape="poly"
+										coords="102,27,109,26,113,30,117,33,116,38,112,43,112,49,117,55,117,60,110,59,105,56,101,55,97,53,96,48,100,41,100,36,101,31"
+										href="javascript:eleccionMapa(34)" alt="Palencia">
+									<area shape="poly"
+										coords="61,78,68,81,75,82,82,80,88,82,93,84,90,93,86,98,82,101,78,104,75,106,71,106,67,102,63,104,60,108,58,108,57,103,54,95,54,90,54,84,57,82"
+										href="javascript:eleccionMapa(37)" alt="Salamanca">
+									<area shape="poly"
+										coords="109,97,106,92,102,86,102,80,111,75,118,74,126,72,130,71,131,77,131,79,131,84,124,84,124,90,122,93,116,95"
+										href="javascript:eleccionMapa(40)" alt="Segovia">
+									<area shape="poly"
+										coords="128,70,133,67,139,62,141,59,149,58,157,55,161,58,168,58,170,64,166,71,166,75,164,79,165,85,159,86,153,82,149,79,140,80,136,80,133,80,130,74"
+										href="javascript:eleccionMapa(42)" alt="Soria">
+									<area shape="poly"
+										coords="101,82,103,76,111,73,117,70,119,66,115,59,107,58,104,57,97,55,97,49,89,52,86,54,89,60,89,66,89,72,88,78,89,82,95,82"
+										href="javascript:eleccionMapa(47)" alt="Valladolid">
+									<area shape="poly"
+										coords="62,77,67,80,76,80,85,80,91,74,90,66,88,58,80,53,73,51,65,51,62,51,58,47,53,49,53,54,53,57,59,57,61,61,62,64,62,69,64,73"
+										href="javascript:eleccionMapa(49)" alt="Zamora">
+									<area shape="poly"
+										coords="248,79,245,74,245,69,245,63,248,57,248,49,249,45,255,46,257,52,262,52,265,55,266,62,270,62,270,67,268,70,264,73,261,75,259,78,254,78"
+										href="javascript:eleccionMapa(8)" alt="Barcelona">
+									<area shape="poly"
+										coords="255,44,259,50,264,52,266,58,269,60,275,64,279,59,280,53,280,47,280,44,279,41,273,43,269,45,264,45,258,43"
+										href="javascript:eleccionMapa(17)" alt="Girona">
+									<area shape="poly"
+										coords="224,34,232,34,238,37,242,42,247,43,247,47,247,56,247,62,244,69,241,69,235,73,233,76,224,78,218,76,218,70,221,64,223,54,225,48,225,39"
+										href="javascript:eleccionMapa(25)" alt="Lleida">
+									<area shape="poly"
+										coords="243,69,244,75,245,79,245,84,237,84,233,86,232,89,230,92,231,96,228,99,222,99,216,96,216,92,215,86,218,81,219,77,225,79,233,78,239,74,240,71"
+										href="javascript:eleccionMapa(43)" alt="Tarragona">
+									<area shape="poly"
+										coords="207,125,201,125,195,121,193,116,198,112,202,104,205,101,209,96,215,96,216,99,221,104,220,109,218,112,215,116,212,121,212,122"
+										href="javascript:eleccionMapa(12)"
+										alt="Castell&oacute;n/Castello">
+									<area shape="poly"
+										coords="207,151,202,152,199,156,191,154,187,151,186,146,186,140,186,137,181,137,177,137,177,134,178,129,184,128,186,118,184,115,190,116,193,120,196,124,201,126,205,126,207,130,206,135,206,140,206,142,207,147"
+										href="javascript:eleccionMapa(46)"
+										alt="Valencia/Val&egrave;ncia">
+									<area shape="poly"
+										coords="195,184,191,179,188,174,188,168,186,159,189,155,196,155,199,156,204,153,208,152,212,154,215,155,215,160,208,164,203,169,200,175,198,179"
+										href="javascript:eleccionMapa(3)" alt="Alicante/Alacant">
+									<area shape="poly"
+										coords="44,172,41,166,39,161,41,152,46,150,46,145,43,139,44,135,54,135,58,138,71,138,78,138,90,138,95,133,99,133,99,139,98,145,96,152,93,155,89,158,81,162,78,165,78,170,78,174,70,176,67,179,62,179,56,175,50,173"
+										href="javascript:eleccionMapa(6)" alt="Badajoz">
+									<area shape="poly"
+										coords="42,136,40,133,37,128,46,126,49,121,50,115,51,110,54,108,63,106,67,105,72,109,79,109,81,111,83,113,88,115,88,120,88,124,90,130,95,130,96,134,90,138,85,138,78,137,74,137,69,137,66,137,60,137,54,137,48,134"
+										href="javascript:eleccionMapa(10)" alt="C&aacute;ceres">
+									<area shape="poly"
+										coords="10,37,7,35,8,28,4,23,7,19,11,16,16,16,25,14,25,9,29,4,35,4,38,5,35,12,33,18,31,25,31,29,22,29,17,34"
+										href="javascript:eleccionMapa(15)" alt="Coru&ntilde;a(A)">
+									<area shape="poly"
+										coords="39,5,37,9,33,16,30,24,30,32,30,39,34,41,40,44,45,44,50,41,50,37,52,31,55,27,55,21,50,16,48,9,43,6"
+										href="javascript:eleccionMapa(27)" alt="Lugo">
+									<area shape="poly"
+										coords="28,38,22,38,20,41,21,44,22,51,27,54,27,60,36,60,42,60,48,58,49,53,54,51,54,43,52,41,45,44,38,42,32,40"
+										href="javascript:eleccionMapa(32)" alt="Ourense">
+									<area shape="poly"
+										coords="29,30,23,30,19,33,13,36,11,41,14,45,10,49,9,54,18,52,23,52,23,48,19,41,22,38,29,36"
+										href="javascript:eleccionMapa(36)" alt="Pontevedra">
+									<area shape="poly"
+										coords="142,25,148,26,154,28,156,31,156,36,151,40,145,39,139,35,138,29"
+										href="javascript:eleccionMapa(1)" alt="Alava">
+									<area shape="poly"
+										coords="155,19,161,19,168,22,163,26,159,29,153,27,150,25,152,22"
+										href="javascript:eleccionMapa(20)" alt="Guip&uacute;zcoa">
+									<area shape="poly"
+										coords="139,18,142,24,148,24,154,19,151,16,145,14"
+										href="javascript:eleccionMapa(48)" alt="Vizcaya">
+								</map>
+							</div>
+						</div>
+					</div>
+				</div>
+			</fieldset>
+		</div>
+
+		<div id="bloqueAccionContenidoU">
+			<input type="submit" name="method" accesskey="B" value="Buscar" id="btnBuscarInfoAbast" class="submit btnbuscar" />	<a href="/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do" accesskey="L" id="btnLimpiarInfoAbast" class="button btnlimpiar">Limpiar</a>	<a href="/CiudadanoWeb/ciudadano/inicioCiudadanoAction.do" accesskey="V" id="btnVolverInfoAbast" class="button btnvolver">Volver</a>	</div>	</form>	<script type="text/javascript"> 
+//<![CDATA[
+
+    var bCancel = false; 
+
+    function validateInformacionAbastecimientoActionForm(form) { 
+        if (bCancel) { 
+            return true; 
+        } else { 
+            var formValidationResult; 
+            formValidationResult = validateRequired(form); 
+            return (formValidationResult == 1); 
+        } 
+    } 
+
+    function informacionAbastecimientoActionForm_required () { 
+     this.a0 = new Array("codComunidad", "Comunidad es obligatorio.", new Function ("varName", " return this[varName];"));
+     this.a1 = new Array("codProvincia", "Provincia es obligatorio.", new Function ("varName", " return this[varName];"));
+     this.a2 = new Array("codMunicipio", "Municipio es obligatorio.", new Function ("varName", " return this[varName];"));
+    } 
+
+
+
+function jcv_retrieveFormName(_1){
+var _2;
+if(_1.getAttributeNode){
+if(_1.getAttributeNode("id")&&_1.getAttributeNode("id").value){
+_2=_1.getAttributeNode("id").value;
+}else{
+_2=_1.getAttributeNode("name").value;
+}
+}else{
+if(_1.getAttribute){
+if(_1.getAttribute("id")){
+_2=_1.getAttribute("id");
+}else{
+_2=_1.attributes["name"];
+}
+}else{
+if(_1.id){
+_2=_1.id;
+}else{
+_2=_1.name;
+}
+}
+}
+return _2;
+}
+function jcv_handleErrors(_3,_4){
+if(_4&&_4!=null){
+var _5=true;
+if(_4.disabled||_4.type=="hidden"){
+_5=false;
+}
+if(_5&&_4.style&&_4.style.visibility&&_4.style.visibility=="hidden"){
+_5=false;
+}
+if(_5){
+_4.focus();
+}
+}
+alert(_3.join("\n"));
+}
+function jcv_verifyArrayElement(_6,_7){
+if(_7&&_7.length&&_7.length==3){
+return true;
+}else{
+return false;
+}
+}
+function jcv_isFieldPresent(_8){
+var _9=true;
+if(_8==null||(typeof _8=="undefined")){
+_9=false;
+}else{
+if(_8.disabled){
+_9=false;
+}
+}
+return _9;
+}
+function jcv_isAllDigits(_a){
+_a=_a.toString();
+var _b="0123456789";
+var _c=0;
+if(_a.substring(0,2)=="0x"){
+_b="0123456789abcdefABCDEF";
+_c=2;
+}else{
+if(_a.charAt(0)=="0"){
+_b="01234567";
+_c=1;
+}else{
+if(_a.charAt(0)=="-"){
+_c=1;
+}
+}
+}
+for(var n=_c;n<_a.length;n++){
+if(_b.indexOf(_a.substring(n,n+1))==-1){
+return false;
+}
+}
+return true;
+}
+function jcv_isDecimalDigits(_e){
+_e=_e.toString();
+var _f="0123456789";
+var _10=0;
+if(_e.charAt(0)=="-"){
+_10=1;
+}
+for(var n=_10;n<_e.length;n++){
+if(_f.indexOf(_e.substring(n,n+1))==-1){
+return false;
+}
+}
+return true;
+}
+
+
+function validateFloatRange(_1){
+var _2=true;
+var _3=null;
+var i=0;
+var _5=new Array();
+var _6=eval("new "+jcv_retrieveFormName(_1)+"_floatRange()");
+for(var x in _6){
+if(!jcv_verifyArrayElement(x,_6[x])){
+continue;
+}
+var _8=_1[_6[x][0]];
+if(!jcv_isFieldPresent(_8)){
+continue;
+}
+if((_8.type=="hidden"||_8.type=="text"||_8.type=="textarea")&&(_8.value.length>0)){
+var _9=parseFloat(_6[x][2]("min"));
+var _a=parseFloat(_6[x][2]("max"));
+var _b=parseFloat(_8.value);
+if(!(_b>=_9&&_b<=_a)){
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}
+}
+if(_5.length>0){
+jcv_handleErrors(_5,_3);
+}
+return _2;
+}
+
+
+function validateMask(_1){
+var _2=true;
+var _3=null;
+var i=0;
+var _5=new Array();
+var _6=eval("new "+jcv_retrieveFormName(_1)+"_mask()");
+for(var x in _6){
+if(!jcv_verifyArrayElement(x,_6[x])){
+continue;
+}
+var _8=_1[_6[x][0]];
+if(!jcv_isFieldPresent(_8)){
+continue;
+}
+if((_8.type=="hidden"||_8.type=="text"||_8.type=="textarea"||_8.type=="file")&&(_8.value.length>0)){
+if(!jcv_matchPattern(_8.value,_6[x][2]("mask"))){
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}
+}
+if(_5.length>0){
+jcv_handleErrors(_5,_3);
+}
+return _2;
+}
+function jcv_matchPattern(_9,_a){
+return _a.exec(_9);
+}
+
+
+function validateRequired(_1){
+var _2=true;
+var _3=null;
+var i=0;
+var _5=new Array();
+var _6=eval("new "+jcv_retrieveFormName(_1)+"_required()");
+for(var x in _6){
+if(!jcv_verifyArrayElement(x,_6[x])){
+continue;
+}
+var _8=_1[_6[x][0]];
+if(!jcv_isFieldPresent(_8)){
+_5[i++]=_6[x][1];
+_2=false;
+}else{
+if((_8.type=="hidden"||_8.type=="text"||_8.type=="textarea"||_8.type=="file"||_8.type=="radio"||_8.type=="checkbox"||_8.type=="select-one"||_8.type=="password")){
+var _9="";
+if(_8.type=="select-one"){
+var si=_8.selectedIndex;
+if(si>=0){
+_9=_8.options[si].value;
+}
+}else{
+if(_8.type=="radio"||_8.type=="checkbox"){
+if(_8.checked){
+_9=_8.value;
+}
+}else{
+_9=_8.value;
+}
+}
+if(trim(_9).length==0){
+if((i==0)&&(_8.type!="hidden")){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}else{
+if(_8.type=="select-multiple"){
+var _b=_8.options.length;
+lastSelected=-1;
+for(loop=_b-1;loop>=0;loop--){
+if(_8.options[loop].selected){
+lastSelected=loop;
+_9=_8.options[loop].value;
+break;
+}
+}
+if(lastSelected<0||trim(_9).length==0){
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}else{
+if((_8.length>0)&&(_8[0].type=="radio"||_8[0].type=="checkbox")){
+isChecked=-1;
+for(loop=0;loop<_8.length;loop++){
+if(_8[loop].checked){
+isChecked=loop;
+break;
+}
+}
+if(isChecked<0){
+if(i==0){
+_3=_8[0];
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}
+}
+}
+}
+}
+if(_5.length>0){
+jcv_handleErrors(_5,_3);
+}
+return _2;
+}
+function trim(s){
+return s.replace(/^\s*/,"").replace(/\s*$/,"");
+}
+
+
+function validateDate(_1){
+var _2=true;
+var _3=null;
+var i=0;
+var _5=new Array();
+var _6=eval("new "+jcv_retrieveFormName(_1)+"_DateValidations()");
+for(var x in _6){
+if(!jcv_verifyArrayElement(x,_6[x])){
+continue;
+}
+var _8=_1[_6[x][0]];
+if(!jcv_isFieldPresent(_8)){
+continue;
+}
+var _9=_8.value;
+var _a=true;
+var _b=_6[x][2]("datePatternStrict");
+if(_b==null){
+_b=_6[x][2]("datePattern");
+_a=false;
+}
+if((_8.type=="hidden"||_8.type=="text"||_8.type=="textarea")&&(_9.length>0)&&(_b.length>0)){
+var _c="MM";
+var _d="dd";
+var _e="yyyy";
+var _f=_b.indexOf(_c);
+var _10=_b.indexOf(_d);
+var _11=_b.indexOf(_e);
+if((_10<_11&&_10>_f)){
+var _12=_f+_c.length;
+var _13=_10+_d.length;
+var _14=_b.substring(_12,_12+1);
+var _15=_b.substring(_13,_13+1);
+if(_12==_10&&_13==_11){
+dateRegexp=_a?new RegExp("^(\\d{2})(\\d{2})(\\d{4})$"):new RegExp("^(\\d{1,2})(\\d{1,2})(\\d{4})$");
+}else{
+if(_12==_10){
+dateRegexp=_a?new RegExp("^(\\d{2})(\\d{2})["+_15+"](\\d{4})$"):new RegExp("^(\\d{1,2})(\\d{1,2})["+_15+"](\\d{4})$");
+}else{
+if(_13==_11){
+dateRegexp=_a?new RegExp("^(\\d{2})["+_14+"](\\d{2})(\\d{4})$"):new RegExp("^(\\d{1,2})["+_14+"](\\d{1,2})(\\d{4})$");
+}else{
+dateRegexp=_a?new RegExp("^(\\d{2})["+_14+"](\\d{2})["+_15+"](\\d{4})$"):new RegExp("^(\\d{1,2})["+_14+"](\\d{1,2})["+_15+"](\\d{4})$");
+}
+}
+}
+var _16=dateRegexp.exec(_9);
+if(_16!=null){
+if(!jcv_isValidDate(_16[2],_16[1],_16[3])){
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}else{
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}else{
+if((_f<_11&&_f>_10)){
+var _12=_10+_d.length;
+var _13=_f+_c.length;
+var _14=_b.substring(_12,_12+1);
+var _15=_b.substring(_13,_13+1);
+if(_12==_f&&_13==_11){
+dateRegexp=_a?new RegExp("^(\\d{2})(\\d{2})(\\d{4})$"):new RegExp("^(\\d{1,2})(\\d{1,2})(\\d{4})$");
+}else{
+if(_12==_f){
+dateRegexp=_a?new RegExp("^(\\d{2})(\\d{2})["+_15+"](\\d{4})$"):new RegExp("^(\\d{1,2})(\\d{1,2})["+_15+"](\\d{4})$");
+}else{
+if(_13==_11){
+dateRegexp=_a?new RegExp("^(\\d{2})["+_14+"](\\d{2})(\\d{4})$"):new RegExp("^(\\d{1,2})["+_14+"](\\d{1,2})(\\d{4})$");
+}else{
+dateRegexp=_a?new RegExp("^(\\d{2})["+_14+"](\\d{2})["+_15+"](\\d{4})$"):new RegExp("^(\\d{1,2})["+_14+"](\\d{1,2})["+_15+"](\\d{4})$");
+}
+}
+}
+var _16=dateRegexp.exec(_9);
+if(_16!=null){
+if(!jcv_isValidDate(_16[1],_16[2],_16[3])){
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}else{
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}else{
+if((_f>_11&&_f<_10)){
+var _12=_11+_e.length;
+var _13=_f+_c.length;
+var _14=_b.substring(_12,_12+1);
+var _15=_b.substring(_13,_13+1);
+if(_12==_f&&_13==_10){
+dateRegexp=_a?new RegExp("^(\\d{4})(\\d{2})(\\d{2})$"):new RegExp("^(\\d{4})(\\d{1,2})(\\d{1,2})$");
+}else{
+if(_12==_f){
+dateRegexp=_a?new RegExp("^(\\d{4})(\\d{2})["+_15+"](\\d{2})$"):new RegExp("^(\\d{4})(\\d{1,2})["+_15+"](\\d{1,2})$");
+}else{
+if(_13==_10){
+dateRegexp=_a?new RegExp("^(\\d{4})["+_14+"](\\d{2})(\\d{2})$"):new RegExp("^(\\d{4})["+_14+"](\\d{1,2})(\\d{1,2})$");
+}else{
+dateRegexp=_a?new RegExp("^(\\d{4})["+_14+"](\\d{2})["+_15+"](\\d{2})$"):new RegExp("^(\\d{4})["+_14+"](\\d{1,2})["+_15+"](\\d{1,2})$");
+}
+}
+}
+var _16=dateRegexp.exec(_9);
+if(_16!=null){
+if(!jcv_isValidDate(_16[3],_16[2],_16[1])){
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}else{
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}else{
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}
+}
+}
+}
+if(_5.length>0){
+jcv_handleErrors(_5,_3);
+}
+return _2;
+}
+function jcv_isValidDate(day,_18,_19){
+if(_18<1||_18>12){
+return false;
+}
+if(day<1||day>31){
+return false;
+}
+if((_18==4||_18==6||_18==9||_18==11)&&(day==31)){
+return false;
+}
+if(_18==2){
+var _1a=(_19%4==0&&(_19%100!=0||_19%400==0));
+if(day>29||(day==29&&!_1a)){
+return false;
+}
+}
+return true;
+}
+
+
+function validateFloat(_1){
+var _2=true;
+var _3=null;
+var i=0;
+var _5=new Array();
+var _6=eval("new "+jcv_retrieveFormName(_1)+"_FloatValidations()");
+for(var x in _6){
+if(!jcv_verifyArrayElement(x,_6[x])){
+continue;
+}
+var _8=_1[_6[x][0]];
+if(!jcv_isFieldPresent(_8)){
+continue;
+}
+if((_8.type=="hidden"||_8.type=="text"||_8.type=="textarea"||_8.type=="select-one"||_8.type=="radio")){
+var _9="";
+if(_8.type=="select-one"){
+var si=_8.selectedIndex;
+if(si>=0){
+_9=_8.options[si].value;
+}
+}else{
+_9=_8.value;
+}
+if(_9.length>0){
+var _b=_9.split(".");
+var _c=0;
+var _d=_b.join("");
+while(_d.charAt(_c)=="0"){
+_c++;
+}
+var _e=_d.substring(_c,_d.length);
+if(!jcv_isAllDigits(_e)||_b.length>2){
+_2=false;
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+}else{
+var _f=parseFloat(_9);
+if(isNaN(_f)){
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}
+}
+}
+}
+if(_5.length>0){
+jcv_handleErrors(_5,_3);
+}
+return _2;
+}
+
+
+function validateShort(_1){
+var _2=true;
+var _3=null;
+var i=0;
+var _5=new Array();
+var _6=eval("new "+jcv_retrieveFormName(_1)+"_ShortValidations()");
+for(var x in _6){
+if(!jcv_verifyArrayElement(x,_6[x])){
+continue;
+}
+var _8=_1[_6[x][0]];
+if(!jcv_isFieldPresent(_8)){
+continue;
+}
+if((_8.type=="hidden"||_8.type=="text"||_8.type=="textarea"||_8.type=="select-one"||_8.type=="radio")){
+var _9="";
+if(_8.type=="select-one"){
+var si=_8.selectedIndex;
+if(si>=0){
+_9=_8.options[si].value;
+}
+}else{
+_9=_8.value;
+}
+if(_9.length>0){
+if(!jcv_isDecimalDigits(_9)){
+_2=false;
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+}else{
+var _b=parseInt(_9,10);
+if(isNaN(_b)||!(_b>=-32768&&_b<=32767)){
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}
+}
+}
+}
+if(_5.length>0){
+jcv_handleErrors(_5,_3);
+}
+return _2;
+}
+
+
+function validateMaxLength(_1){
+var _2=true;
+var _3=null;
+var i=0;
+var _5=new Array();
+var _6=eval("new "+jcv_retrieveFormName(_1)+"_maxlength()");
+for(var x in _6){
+if(!jcv_verifyArrayElement(x,_6[x])){
+continue;
+}
+var _8=_1[_6[x][0]];
+if(!jcv_isFieldPresent(_8)){
+continue;
+}
+if((_8.type=="hidden"||_8.type=="text"||_8.type=="password"||_8.type=="textarea")){
+var _9=_6[x][2]("lineEndLength");
+var _a=0;
+if(_9){
+var _b=0;
+var _c=0;
+var _d=0;
+while(_d<_8.value.length){
+var _e=_8.value.charAt(_d);
+if(_e=="\r"){
+_b++;
+}
+if(_e=="\n"){
+_c++;
+}
+_d++;
+}
+var _f=parseInt(_9);
+_a=(_c*_f)-(_b+_c);
+}
+var _10=parseInt(_6[x][2]("maxlength"));
+if((_8.value.length+_a)>_10){
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}
+}
+if(_5.length>0){
+jcv_handleErrors(_5,_3);
+}
+return _2;
+}
+
+
+function validateByte(_1){
+var _2=true;
+var _3=null;
+var i=0;
+var _5=new Array();
+var _6=eval("new "+jcv_retrieveFormName(_1)+"_ByteValidations()");
+for(var x in _6){
+if(!jcv_verifyArrayElement(x,_6[x])){
+continue;
+}
+var _8=_1[_6[x][0]];
+if(!jcv_isFieldPresent(_8)){
+continue;
+}
+if((_8.type=="hidden"||_8.type=="text"||_8.type=="textarea"||_8.type=="select-one"||_8.type=="radio")){
+var _9="";
+if(_8.type=="select-one"){
+var si=_8.selectedIndex;
+if(si>=0){
+_9=_8.options[si].value;
+}
+}else{
+_9=_8.value;
+}
+if(_9.length>0){
+if(!jcv_isDecimalDigits(_9)){
+_2=false;
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+}else{
+var _b=parseInt(_9,10);
+if(isNaN(_b)||!(_b>=-128&&_b<=127)){
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}
+}
+}
+}
+if(_5.length>0){
+jcv_handleErrors(_5,_3);
+}
+return _2;
+}
+
+
+function validateRequired(_1){
+var _2=true;
+var _3=null;
+var i=0;
+var _5=new Array();
+var _6=eval("new "+jcv_retrieveFormName(_1)+"_required()");
+for(var x in _6){
+if(!jcv_verifyArrayElement(x,_6[x])){
+continue;
+}
+var _8=_1[_6[x][0]];
+if(!jcv_isFieldPresent(_8)){
+_5[i++]=_6[x][1];
+_2=false;
+}else{
+if((_8.type=="hidden"||_8.type=="text"||_8.type=="textarea"||_8.type=="file"||_8.type=="radio"||_8.type=="checkbox"||_8.type=="select-one"||_8.type=="password")){
+var _9="";
+if(_8.type=="select-one"){
+var si=_8.selectedIndex;
+if(si>=0){
+_9=_8.options[si].value;
+}
+}else{
+if(_8.type=="radio"||_8.type=="checkbox"){
+if(_8.checked){
+_9=_8.value;
+}
+}else{
+_9=_8.value;
+}
+}
+if(trim(_9).length==0){
+if((i==0)&&(_8.type!="hidden")){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}else{
+if(_8.type=="select-multiple"){
+var _b=_8.options.length;
+lastSelected=-1;
+for(loop=_b-1;loop>=0;loop--){
+if(_8.options[loop].selected){
+lastSelected=loop;
+_9=_8.options[loop].value;
+break;
+}
+}
+if(lastSelected<0||trim(_9).length==0){
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}else{
+if((_8.length>0)&&(_8[0].type=="radio"||_8[0].type=="checkbox")){
+isChecked=-1;
+for(loop=0;loop<_8.length;loop++){
+if(_8[loop].checked){
+isChecked=loop;
+break;
+}
+}
+if(isChecked<0){
+if(i==0){
+_3=_8[0];
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}
+}
+}
+}
+}
+if(_5.length>0){
+jcv_handleErrors(_5,_3);
+}
+return _2;
+}
+function trim(s){
+return s.replace(/^\s*/,"").replace(/\s*$/,"");
+}
+
+
+function validateMinLength(_1){
+var _2=true;
+var _3=null;
+var i=0;
+var _5=new Array();
+var _6=eval("new "+jcv_retrieveFormName(_1)+"_minlength()");
+for(var x in _6){
+if(!jcv_verifyArrayElement(x,_6[x])){
+continue;
+}
+var _8=_1[_6[x][0]];
+if(!jcv_isFieldPresent(_8)){
+continue;
+}
+if((_8.type=="hidden"||_8.type=="text"||_8.type=="password"||_8.type=="textarea")){
+var _9=_6[x][2]("lineEndLength");
+var _a=0;
+if(_9){
+var _b=0;
+var _c=0;
+var _d=0;
+while(_d<_8.value.length){
+var _e=_8.value.charAt(_d);
+if(_e=="\r"){
+_b++;
+}
+if(_e=="\n"){
+_c++;
+}
+_d++;
+}
+var _f=parseInt(_9);
+_a=(_c*_f)-(_b+_c);
+}
+var _10=parseInt(_6[x][2]("minlength"));
+if((trim(_8.value).length>0)&&((_8.value.length+_a)<_10)){
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}
+}
+if(_5.length>0){
+jcv_handleErrors(_5,_3);
+}
+return _2;
+}
+
+
+function validateIntRange(_1){
+var _2=true;
+var _3=null;
+var i=0;
+var _5=new Array();
+var _6=eval("new "+jcv_retrieveFormName(_1)+"_intRange()");
+for(var x in _6){
+if(!jcv_verifyArrayElement(x,_6[x])){
+continue;
+}
+var _8=_1[_6[x][0]];
+if(jcv_isFieldPresent(_8)){
+var _9="";
+if(_8.type=="hidden"||_8.type=="text"||_8.type=="textarea"||_8.type=="radio"){
+_9=_8.value;
+}
+if(_8.type=="select-one"){
+var si=_8.selectedIndex;
+if(si>=0){
+_9=_8.options[si].value;
+}
+}
+if(_9.length>0){
+var _b=parseInt(_6[x][2]("min"));
+var _c=parseInt(_6[x][2]("max"));
+var _d=parseInt(_9,10);
+if(!(_d>=_b&&_d<=_c)){
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}
+}
+}
+if(_5.length>0){
+jcv_handleErrors(_5,_3);
+}
+return _2;
+}
+
+
+function validateInteger(_1){
+var _2=true;
+var _3=null;
+var i=0;
+var _5=new Array();
+var _6=eval("new "+jcv_retrieveFormName(_1)+"_IntegerValidations()");
+for(var x in _6){
+if(!jcv_verifyArrayElement(x,_6[x])){
+continue;
+}
+var _8=_1[_6[x][0]];
+if(!jcv_isFieldPresent(_8)){
+continue;
+}
+if((_8.type=="hidden"||_8.type=="text"||_8.type=="textarea"||_8.type=="select-one"||_8.type=="radio")){
+var _9="";
+if(_8.type=="select-one"){
+var si=_8.selectedIndex;
+if(si>=0){
+_9=_8.options[si].value;
+}
+}else{
+_9=_8.value;
+}
+if(_9.length>0){
+if(!jcv_isDecimalDigits(_9)){
+_2=false;
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+}else{
+var _b=parseInt(_9,10);
+if(isNaN(_b)||!(_b>=-2147483648&&_b<=2147483647)){
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}
+}
+}
+}
+if(_5.length>0){
+jcv_handleErrors(_5,_3);
+}
+return _2;
+}
+
+
+function validateCreditCard(_1){
+var _2=true;
+var _3=null;
+var i=0;
+var _5=new Array();
+var _6=eval("new "+jcv_retrieveFormName(_1)+"_creditCard()");
+for(var x in _6){
+if(!jcv_verifyArrayElement(x,_6[x])){
+continue;
+}
+var _8=_1[_6[x][0]];
+if(!jcv_isFieldPresent(_8)){
+continue;
+}
+if((_8.type=="text"||_8.type=="textarea")&&(_8.value.length>0)){
+if(!jcv_luhnCheck(_8.value)){
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}
+}
+if(_5.length>0){
+jcv_handleErrors(_5,_3);
+}
+return _2;
+}
+function jcv_luhnCheck(_9){
+if(jcv_isLuhnNum(_9)){
+var _a=_9.length;
+var _b=_a&1;
+var _c=0;
+for(var _d=0;_d<_a;_d++){
+var _e=parseInt(_9.charAt(_d));
+if(!((_d&1)^_b)){
+_e*=2;
+if(_e>9){
+_e-=9;
+}
+}
+_c+=_e;
+}
+if(_c==0){
+return false;
+}
+if(_c%10==0){
+return true;
+}
+}
+return false;
+}
+function jcv_isLuhnNum(_f){
+_f=_f.toString();
+if(_f.length==0){
+return false;
+}
+for(var n=0;n<_f.length;n++){
+if((_f.substring(n,n+1)<"0")||(_f.substring(n,n+1)>"9")){
+return false;
+}
+}
+return true;
+}
+
+
+function validateEmail(_1){
+var _2=true;
+var _3=null;
+var i=0;
+var _5=new Array();
+var _6=eval("new "+jcv_retrieveFormName(_1)+"_email()");
+for(var x in _6){
+if(!jcv_verifyArrayElement(x,_6[x])){
+continue;
+}
+var _8=_1[_6[x][0]];
+if(!jcv_isFieldPresent(_8)){
+continue;
+}
+if((_8.type=="hidden"||_8.type=="text"||_8.type=="textarea")&&(_8.value.length>0)){
+if(!jcv_checkEmail(_8.value)){
+if(i==0){
+_3=_8;
+}
+_5[i++]=_6[x][1];
+_2=false;
+}
+}
+}
+if(_5.length>0){
+jcv_handleErrors(_5,_3);
+}
+return _2;
+}
+function jcv_checkEmail(_9){
+if(_9.length==0){
+return true;
+}
+var _a=0;
+var _b=/^(com|net|org|edu|int|mil|gov|arpa|biz|aero|name|coop|info|pro|museum)$/;
+var _c=/^(.+)@(.+)$/;
+var _d="\\(\\)><@,;:\\\\\\\"\\.\\[\\]";
+var _e="[^\\s"+_d+"]";
+var _f="(\"[^\"]*\")";
+var _10=/^\[(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\]$/;
+var _11=_e+"+";
+var _12="("+_11+"|"+_f+")";
+var _13=new RegExp("^"+_12+"(\\."+_12+")*$");
+var _14=new RegExp("^"+_11+"(\\."+_11+")*$");
+var _15=_9.match(_c);
+if(_15==null){
+return false;
+}
+var _16=_15[1];
+var _17=_15[2];
+for(i=0;i<_16.length;i++){
+if(_16.charCodeAt(i)>127){
+return false;
+}
+}
+for(i=0;i<_17.length;i++){
+if(_17.charCodeAt(i)>127){
+return false;
+}
+}
+if(_16.match(_13)==null){
+return false;
+}
+var _19=_17.match(_10);
+if(_19!=null){
+for(var i=1;i<=4;i++){
+if(_19[i]>255){
+return false;
+}
+}
+return true;
+}
+var _1a=new RegExp("^"+_11+"$");
+var _1b=_17.split(".");
+var len=_1b.length;
+for(i=0;i<len;i++){
+if(_1b[i].search(_1a)==-1){
+return false;
+}
+}
+if(_a&&_1b[_1b.length-1].length!=2&&_1b[_1b.length-1].search(_b)==-1){
+return false;
+}
+if(len<2){
+return false;
+}
+return true;
+}
+
+
+
+//]]>
+</script>
+
+
+</div>
+	</div>	</div>	</div>	
+
+
+	<div id="sinac_footer">
+		
+		<div class="margin_bottom_10"></div>
+		Copyright &copy; Sat Nov 28 20:19:49 CET 2026 Ministerio de Sanidad&nbsp;&nbsp;&nbsp;
+		<br/>
+<!-- 		<a href="http://validator.w3.org/check?uri=referer"><img style="border:0;width:72px;" src="http://www.w3.org/Icons/valid-xhtml10" alt="XHTML 1.0 Transitional" width="48"  vspace="0" border="0" /></a> -->
+<!-- 		<a href="http://jigsaw.w3.org/css-validator/check/referer"><img style="border:0;width:72px;height:26px" src="http://jigsaw.w3.org/css-validator/images/vcss" alt="CSS Valido" /></a> -->
+		
+		<div class="margin_bottom_20">&nbsp;</div>
+	</div>
+
+</div> <!-- FIN contenedor -->	<!-- </div>-->
+</body>
+</html>
