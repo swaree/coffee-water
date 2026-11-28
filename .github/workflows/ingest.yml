@@ -43,7 +43,10 @@ jobs:
           python-version: "3.12"
       - run: pip install -e pipeline
       - name: Make sure the store release exists
-        run: gh release view "$STORE_RELEASE" >/dev/null 2>&1 || gh release create "$STORE_RELEASE" --title "Canonical store" --notes "Pipeline state. Do not delete: it holds every Report ever collected." --prerelease
+        run: |
+          gh release view "$STORE_RELEASE" >/dev/null 2>&1 || gh release create "$STORE_RELEASE" \
+            --title "Canonical store" --prerelease \
+            --notes "Pipeline state. Do not delete it: it holds every Report ever collected."
       - name: Download this region's store
         run: |
           mkdir -p work/store work/summary
