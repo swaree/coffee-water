@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from pathlib import Path
 from typing import Iterable
 
@@ -25,12 +26,26 @@ def _chunks(items: list, n: int) -> Iterable[list]:
         yield items[i : i + n]
 
 
+_OBJECT = re.compile(r"\{(.*?)\}(?=\s*(?:,\s*\{|\]\s*$))", re.S)
+_FIELD = re.compile(r'"(\w+)":\s*"(.*?)"(?=\s*,\s*"\w+":|\s*$)', re.S)
+
+
+def parse_ine_json(body: str) -> list[dict[str, str]]:
+    """INE builds these responses by hand and does not escape quotes inside names
+    (e.g. `"nombre": "COLONIA BOSC DE MONTEALEGRE "LA CONRERIA""`). They are flat lists of
+    string fields, so when strict JSON fails, read them field by field."""
+    try:
+        return json.loads(body)
+    except json.JSONDecodeError:
+        return [dict(_FIELD.findall(obj)) for obj in _OBJECT.findall(body.strip())]
+
+
 def _post_json(fetcher: Fetcher, path: str, key: str, values: list[str]) -> list[dict]:
     # The INE endpoints take repeated form fields (p=..&p=..).
     request = Request(url=INE + path, method="POST", data=tuple((key, v) for v in values))
     body = fetcher.fetch(request).decode("utf-8").strip()
     if body:
-        return json.loads(body)
+        return parse_ine_json(body)
     if len(values) > 1:  # the endpoint answers nothing for some large batches: split it
         half = len(values) // 2
         return _post_json(fetcher, path, key, values[:half]) + _post_json(fetcher, path, key, values[half:])
