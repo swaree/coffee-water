@@ -59,9 +59,12 @@ npx playwright install chromium && npm test       # Seam 2, against tests/fixtur
 
 - `.github/workflows/ci.yml` runs both test seams on every push and pull request.
 - `.github/workflows/ingest.yml` runs monthly. It collects SINAC one region at a time,
-  keeps the per-region stores in the `data-store` release, exports, and deploys to GitHub
-  Pages only when the publish checks pass. Pages must be set to "GitHub Actions" in the
-  repository settings.
+  keeps each region's store and latest summary in the `data-store` release, exports, and
+  deploys to GitHub Pages only when the publish checks pass. Pages must be set to "GitHub
+  Actions" in the repository settings.
+- To collect only some regions, use "Run workflow" with `regions`, for example `1-6` or
+  `1,2,9` (`gh workflow run ingest.yml -f regions=1-6`). Publishing always judges all 19
+  regions by their latest summary, so runs over different regions add up to one ingestion.
 
 ## Data and attribution
 

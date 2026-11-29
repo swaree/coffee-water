@@ -3,14 +3,22 @@ name: Monthly ingestion and publish
 # Collects SINAC region by region into the canonical store, exports a snapshot and, only if
 # it is safe (no failed or partial collection, no sharp drop in size), publishes the site.
 #
-# The canonical store lives as one SQLite file per region in the "data-store" release, so
-# every Report ever seen is kept from one run to the next (ADR-0002). The published
-# snapshot is also kept there, to compare the next one against.
+# All state lives in the "data-store" release, shared by every run (ADR-0002):
+# - region-N.sqlite: the canonical store of region N, keeping every Report ever seen;
+# - summary-region-N.json: the latest collection summary of region N;
+# - snapshot.json: the last published snapshot, to compare the next one against.
+# A run may collect only some regions; publishing always judges all 19 by their latest
+# summary, whichever run wrote it.
 
 on:
   schedule:
-    - cron: "0 2 1 * *" # 02:00 UTC on the 1st of every month
+    - cron: "0 2 1 * *" # 02:00 UTC on the 1st of every month: all regions
   workflow_dispatch:
+    inputs:
+      regions:
+        description: "SINAC regions to collect: 'all', or numbers and ranges such as '1-6' or '1,2,9'"
+        type: string
+        default: all
 
 permissions:
   contents: write # read and update the data-store release
@@ -23,19 +31,50 @@ concurrency:
 
 env:
   STORE_RELEASE: data-store
+  REGION_COUNT: 19
 
 jobs:
+  plan:
+    name: Choose regions
+    runs-on: ubuntu-latest
+    outputs:
+      regions: ${{ steps.plan.outputs.regions }}
+    steps:
+      - id: plan
+        env:
+          SPEC: ${{ inputs.regions || 'all' }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          spec = os.environ["SPEC"].strip().lower()
+          count = int(os.environ["REGION_COUNT"])
+          chosen = set()
+          if spec in ("", "all"):
+              chosen = set(range(1, count + 1))
+          else:
+              for part in spec.replace(" ", "").split(","):
+                  lo, _, hi = part.partition("-")
+                  chosen.update(range(int(lo), int(hi or lo) + 1))
+          if not chosen or not chosen <= set(range(1, count + 1)):
+              raise SystemExit(f"regions must be between 1 and {count}: {spec!r}")
+          print("regions=" + json.dumps([str(r) for r in sorted(chosen)]))
+          PY
+          cat "$GITHUB_OUTPUT"
+
   collect:
     name: Collect region ${{ matrix.region }}
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
       fail-fast: false
       max-parallel: 1 # one region at a time: about one request per second to SINAC overall
       matrix:
-        region: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]
+        region: ${{ fromJSON(needs.plan.outputs.regions) }}
     env:
       GH_TOKEN: ${{ github.token }}
+      STORE_FILE: work/store/region-${{ matrix.region }}.sqlite
+      SUMMARY_FILE: work/summary/summary-region-${{ matrix.region }}.json
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -56,12 +95,18 @@ jobs:
         # already stored are skipped.
         run: >
           coffee-water collect --region "${{ matrix.region }}"
-          --store "work/store/region-${{ matrix.region }}.sqlite"
-          --summary "work/summary/region-${{ matrix.region }}.json"
-          --deadline 19000
-      - name: Save this region's store
-        if: always() && hashFiles(format('work/store/region-{0}.sqlite', matrix.region)) != ''
-        run: gh release upload "$STORE_RELEASE" "work/store/region-${{ matrix.region }}.sqlite" --clobber
+          --store "$STORE_FILE" --summary "$SUMMARY_FILE" --deadline 19000
+      - name: Save this region's store and summary
+        if: always()
+        run: |
+          if [ -f "$STORE_FILE" ]; then gh release upload "$STORE_RELEASE" "$STORE_FILE" --clobber; fi
+          if [ -f "$SUMMARY_FILE" ]; then
+            gh release upload "$STORE_RELEASE" "$SUMMARY_FILE" --clobber
+          else
+            # The job died before writing a summary: drop the old one, so publishing treats
+            # this region as not collected until a later run finishes it.
+            gh release delete-asset "$STORE_RELEASE" "summary-region-${{ matrix.region }}.json" --yes || true
+          fi
       - uses: actions/upload-artifact@v6
         if: always()
         with:
@@ -72,7 +117,7 @@ jobs:
   publish:
     name: Export and publish
     needs: collect
-    if: always()
+    if: always() && needs.collect.result != 'skipped'
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
@@ -90,22 +135,22 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: pip install -e pipeline
-      - name: Download stores and the last published snapshot
+      - name: Download stores, latest summaries and the last published snapshot
         run: |
-          mkdir -p work/store work/published
+          mkdir -p work/store work/summary work/published
           gh release download "$STORE_RELEASE" -p "region-*.sqlite" -D work/store
+          gh release download "$STORE_RELEASE" -p "summary-region-*.json" -D work/summary || echo "no summaries yet"
           gh release download "$STORE_RELEASE" -p "snapshot.json" -D work/published || echo "nothing published yet"
-      - uses: actions/download-artifact@v7
-        with:
-          pattern: summary-*
-          path: work/summary
-          merge-multiple: true
-      - name: Stop unless every region reported
-        # A region job that crashed leaves no summary: the collection is then partial.
+      - name: Stop unless every region has a summary
+        # A region never collected, or whose last job died, has no summary: the collection
+        # is then partial and nothing is published.
         run: |
-          found=$(ls work/summary/*.json 2>/dev/null | wc -l)
-          if [ "$found" -ne 19 ]; then
-            echo "::error::Only $found of 19 region summaries: the collection is partial, nothing is published."
+          missing=""
+          for r in $(seq 1 "$REGION_COUNT"); do
+            [ -f "work/summary/summary-region-$r.json" ] || missing="$missing $r"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::No summary for region(s)$missing: the collection is partial, nothing is published. Run the workflow again with those regions."
             exit 1
           fi
       - name: Reference geography (INE entities, OpenStreetMap ref:ine)
