@@ -30,13 +30,10 @@ env:
 
 jobs:
   preview:
-    name: Export a preview and deploy it
+    name: Export and build a preview
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -87,5 +84,23 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: web/dist
-      - id: deploy
+
+  deploy:
+    # A separate job, with one retry: right after an upload, the artifact listing can lag
+    # and deploy-pages then finds no "github-pages" artifact (actions/deploy-pages#451).
+    # Retrying never re-uploads, so it cannot end up with two artifacts of that name.
+    name: Deploy to GitHub Pages
+    needs: preview
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.first.outputs.page_url || steps.second.outputs.page_url }}
+    steps:
+      - id: first
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.first.outcome == 'failure'
+        run: sleep 30
+      - id: second
+        if: steps.first.outcome == 'failure'
         uses: actions/deploy-pages@v5
