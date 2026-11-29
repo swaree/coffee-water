@@ -13,7 +13,7 @@ from typing import Any, Callable, Iterable
 from .adapters.base import Adapter
 from .fetch import FetchError
 from .geography import Geography
-from .model import Report
+from .model import DistributionNetwork, Report
 from .quantities import PARAMETERS
 from .snapshot import build_snapshot, summary_counts, validate_snapshot
 from .store import Store, merged
@@ -64,9 +64,15 @@ class SourceSummary:
         return len(self.errors) / max(1, self.networks_seen + len(self.errors))
 
 
-def collect(adapter: Adapter, store: Store, now: Callable[[], datetime], deadline: float | None = None) -> SourceSummary:
+def collect(
+    adapter: Adapter,
+    store: Store,
+    now: Callable[[], datetime],
+    deadline: float | None = None,
+    progress: Callable[[DistributionNetwork, SourceSummary], None] | None = None,
+) -> SourceSummary:
     """Walk one Source and add every Report not stored yet. Never raises for Source trouble:
-    failures are recorded in the summary."""
+    failures are recorded in the summary. `progress` is called after each network."""
     summary = SourceSummary(adapter.source.id)
     store.put_source(adapter.source)
     try:
@@ -91,6 +97,8 @@ def collect(adapter: Adapter, store: Store, now: Callable[[], datetime], deadlin
                 if store.add_report(report, _iso(now())):
                     summary.reports_added += 1
             store.commit()
+            if progress is not None:
+                progress(network, summary)
             if deadline is not None and time.monotonic() > deadline:
                 summary.stopped_at_deadline = True
                 break

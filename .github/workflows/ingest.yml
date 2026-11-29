@@ -37,8 +37,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -e pipeline
@@ -62,7 +62,7 @@ jobs:
       - name: Save this region's store
         if: always() && hashFiles(format('work/store/region-{0}.sqlite', matrix.region)) != ''
         run: gh release upload "$STORE_RELEASE" "work/store/region-${{ matrix.region }}.sqlite" --clobber
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: summary-${{ matrix.region }}
@@ -80,11 +80,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
           cache: npm
@@ -95,7 +95,7 @@ jobs:
           mkdir -p work/store work/published
           gh release download "$STORE_RELEASE" -p "region-*.sqlite" -D work/store
           gh release download "$STORE_RELEASE" -p "snapshot.json" -D work/published || echo "nothing published yet"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           pattern: summary-*
           path: work/summary
@@ -125,7 +125,7 @@ jobs:
           set -e
           echo "exit=$code" >> "$GITHUB_OUTPUT"
           if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: run-summary
@@ -147,9 +147,9 @@ jobs:
           mkdir -p public/data
           cp ../work/published/snapshot.json public/data/snapshot.json
           npm run build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: web/dist
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

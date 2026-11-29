@@ -34,6 +34,18 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
+def _log_progress(network, summary) -> None:
+    """One line every 25 networks, so a stalled or interrupted job shows where it was."""
+    if summary.networks_seen % 25 == 0:
+        print(
+            f"{_now():%H:%M:%S} {summary.networks_seen} networks (last: municipality {network.municipality_code}), "
+            f"{summary.reports_added} Reports added, {summary.reports_already_stored} already stored, "
+            f"{len(summary.errors)} Report fetch errors",
+            file=sys.stderr,
+            flush=True,
+        )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="coffee-water")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -69,7 +81,7 @@ def main(argv: list[str] | None = None) -> int:
         adapter = SinacAdapter(HttpFetcher(), _scope(args))
         deadline = time.monotonic() + args.deadline if args.deadline else None
         with Store(args.store) as store:
-            summary = collect(adapter, store, _now, deadline)
+            summary = collect(adapter, store, _now, deadline, progress=_log_progress)
         text = json.dumps(summary.__dict__, ensure_ascii=False, indent=2)
         if args.summary:
             args.summary.parent.mkdir(parents=True, exist_ok=True)
