@@ -1,0 +1,82 @@
+name: Preview site from the current store
+
+# Builds and deploys the site from whatever the region stores in the "data-store" release
+# hold right now, even if the collection is still partial, with a banner saying so. It
+# sends no request to any Source and leaves the release untouched (in particular the
+# published snapshot that real publishing compares against), so it can run while an
+# ingestion run is collecting. The next real publish replaces this preview.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-preview
+  cancel-in-progress: true
+
+env:
+  STORE_RELEASE: data-store
+
+jobs:
+  preview:
+    name: Export a preview and deploy it
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: pip install -e pipeline
+      - name: Download the region stores and summaries collected so far
+        run: |
+          mkdir -p work/store work/summary
+          gh release download "$STORE_RELEASE" -p "region-*.sqlite" -D work/store
+          gh release download "$STORE_RELEASE" -p "summary-region-*.json" -D work/summary || echo "no summaries yet"
+          ls -la work/store work/summary
+      - name: Reference geography (INE entities, OpenStreetMap ref:ine)
+        run: |
+          coffee-water geography --out work/geography/es
+          cp geography/es/overrides.yaml work/geography/es/
+      - name: Export a preview
+        run: |
+          args=()
+          for s in work/store/*.sqlite; do args+=(--store "$s"); done
+          for s in work/summary/*.json; do args+=(--collection-summary "$s"); done
+          coffee-water export "${args[@]}" --targets targets --geography work/geography \
+            --out work/preview --summary work/run-summary.json --preview
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: preview-run-summary
+          path: work/run-summary.json
+          retention-days: 30
+      - name: Build the site, labelled as a preview
+        working-directory: web
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_PREVIEW: "1"
+        run: |
+          npm ci
+          mkdir -p public/data
+          cp ../work/preview/snapshot.json public/data/snapshot.json
+          npm run build
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/dist
+      - id: deploy
+        uses: actions/deploy-pages@v5

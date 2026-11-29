@@ -96,5 +96,6 @@
   "map.legendLatest": "Cada valor procede del informe más reciente que lo incluye; pasa el ratón por un municipio para ver su fecha.",
   "map.tooltip": "{value} de {network}, muestra del {date}",
   "municipality.colourValue": "En el mapa actual: {value}, muestra del {date}.",
-  "municipality.colourNone": "No tiene valor para el color actual del mapa, así que el municipio queda en blanco."
+  "municipality.colourNone": "No tiene valor para el color actual del mapa, así que el municipio queda en blanco.",
+  "preview.banner": "Vista previa con datos incompletos: la recogida de datos de las Fuentes sigue en marcha, así que faltan regiones o están recogidas en parte."
 }

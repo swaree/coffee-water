@@ -120,7 +120,10 @@ class App {
     const unitButtons = (["ppm", "dh", "f"] as HardnessUnit[])
       .map((u) => `<button type="button" data-unit="${u}" aria-pressed="${u === s.unit}"></button>`)
       .join("");
+    // Set VITE_PREVIEW=1 at build time for a site built from an incomplete collection.
+    const preview = import.meta.env.VITE_PREVIEW === "1";
     this.root.innerHTML = `
+      ${preview ? `<p class="preview-banner" role="status" data-testid="preview-banner" data-i18n="preview.banner"></p>` : ""}
       <header class="top">
         <div class="brand">
           <svg class="brand-drop" viewBox="-12 -18 24 30" aria-hidden="true"><path d="M0,-17 C6,-8 11,-3 11,4 A11,11 0 0 1 -11,4 C-11,-3 -6,-8 0,-17 Z"/></svg>

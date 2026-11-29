@@ -11,7 +11,9 @@ from pathlib import Path
 import pytest
 from bs4 import BeautifulSoup
 
-from conftest import NOW, SCOPE, SINAC_FIXTURES, TARGETS
+from conftest import GEOGRAPHY, NOW, SCOPE, SINAC_FIXTURES, TARGETS
+from coffee_water.geography import Geography
+from coffee_water.pipeline import SourceSummary, export_and_publish
 from coffee_water.adapters.sinac import SinacAdapter, decode
 from coffee_water.fetch import FixtureFetcher
 from coffee_water.model import ReportRef, SourceInfo
@@ -182,3 +184,24 @@ def test_duplicate_reports_across_sources_keep_the_national_copy(run_pipeline, t
     assert current["id"] == "es-sinac:19022216"
     assert current["measurements"]["calcium"]["value"] == 110
     assert run.summary["duplicate_reports"] == [{"dropped": "aguas-test:19022216", "kept": "es-sinac:19022216"}]
+
+
+def test_a_partial_collection_can_be_exported_as_a_labelled_preview(run_pipeline, tmp_path):
+    # Every Valencia network page fails: the run is partial and is not published...
+    overrides = {
+        k: OUTAGE_PAGE for k in FixtureFetcher(SINAC_FIXTURES).keys() if "DetalleRed" in k and "codMunicipio=46250" in k
+    }
+    store = tmp_path / "store.sqlite"
+    partial = run_pipeline(store_path=store, output_dir=tmp_path / "site", overrides=overrides)
+    assert not partial.published
+    # ...but an explicit preview export writes it anyway and says why it is only a preview.
+    collection = [SourceSummary(**partial.summary["collection"][0])]
+    with Store(store) as s:
+        preview = export_and_publish(
+            [s], TARGETS, Geography.load(GEOGRAPHY), tmp_path / "preview", lambda: NOW, collection, preview=True
+        )
+    assert preview.summary["preview"] is True
+    assert preview.summary["published"] is True
+    assert "partial" in preview.summary["publish_decision"]
+    written = json.loads((tmp_path / "preview" / "snapshot.json").read_text(encoding="utf-8"))
+    assert "es-sinac:3304" in [n["id"] for n in written["networks"]]

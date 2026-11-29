@@ -62,6 +62,11 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--out", required=True, type=Path)
     e.add_argument("--summary", type=Path)
     e.add_argument("--collection-summary", action="append", type=Path, default=[], help="summaries from collect jobs")
+    e.add_argument(
+        "--preview",
+        action="store_true",
+        help="write the snapshot even if the publish checks refuse it (for a site labelled as a preview)",
+    )
 
     g = sub.add_parser("geography", help="download INE entities and OSM ref:ine places for Spain")
     g.add_argument("--out", required=True, type=Path)
@@ -94,12 +99,19 @@ def main(argv: list[str] | None = None) -> int:
         stores = [Store(p) for p in args.store]
         try:
             result = export_and_publish(
-                stores, args.targets, Geography.load(args.geography), args.out, _now, collection, summary_path=args.summary
+                stores,
+                args.targets,
+                Geography.load(args.geography),
+                args.out,
+                _now,
+                collection,
+                summary_path=args.summary,
+                preview=args.preview,
             )
         finally:
             for s in stores:
                 s.close()
-        print(json.dumps({k: result.summary[k] for k in ("published", "publish_decision", "counts")}, indent=2))
+        print(json.dumps({k: result.summary[k] for k in ("published", "preview", "publish_decision", "counts")}, indent=2))
         return 0 if result.published else 2
 
     if args.command == "geography":

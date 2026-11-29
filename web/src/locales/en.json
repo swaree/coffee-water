@@ -96,5 +96,6 @@
   "map.legendLatest": "Each value comes from the latest Report containing it; hover a municipality to see its date.",
   "map.tooltip": "{value} from {network}, sampled on {date}",
   "municipality.colourValue": "On the current map: {value}, sampled on {date}.",
-  "municipality.colourNone": "It has no value for the current map colour, so the municipality is left blank."
+  "municipality.colourNone": "It has no value for the current map colour, so the municipality is left blank.",
+  "preview.banner": "Preview with incomplete data: collection from the Sources is still running, so some regions are missing or partly collected."
 }

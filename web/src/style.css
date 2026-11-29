@@ -106,6 +106,14 @@ a {
   color: var(--fail);
 }
 
+.preview-banner {
+  margin: 0;
+  padding: 0.5rem clamp(1rem, 3vw, 2rem);
+  background: var(--crema-fill);
+  border-bottom: 1px solid var(--crema);
+  font-size: var(--step--1);
+}
+
 /* Header ------------------------------------------------------------------------------ */
 
 .top {

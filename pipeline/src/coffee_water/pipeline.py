@@ -161,7 +161,11 @@ def export_and_publish(
     max_error_ratio: float = 0.05,
     max_shrink: float = 0.10,
     summary_path: Path | None = None,
+    preview: bool = False,
 ) -> RunResult:
+    """Build the snapshot and write it only if it is safe to replace the published one.
+    With `preview`, write it regardless (for a site labelled as a preview); the summary still
+    records what the publish checks decided."""
     started = _iso(now())
     targets = load_targets(targets_dir)  # an invalid Water Target stops the run here
     sources, networks, reports = merged(stores)
@@ -172,7 +176,8 @@ def export_and_publish(
     previous_path = output_dir / SNAPSHOT_FILE
     previous = json.loads(previous_path.read_text(encoding="utf-8")) if previous_path.exists() else None
     decision = publish_decision(snapshot, previous, collection or [], max_error_ratio, max_shrink)
-    if decision.publish:
+    written = decision.publish or preview
+    if written:
         output_dir.mkdir(parents=True, exist_ok=True)
         tmp = output_dir / (SNAPSHOT_FILE + ".tmp")
         tmp.write_text(json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -180,7 +185,8 @@ def export_and_publish(
 
     summary = {
         "generated_at": started,
-        "published": decision.publish,
+        "published": written,
+        "preview": preview,
         "publish_decision": decision.reason,
         "counts": summary_counts(snapshot),
         "collection": [asdict(s) for s in collection or []],
@@ -191,7 +197,7 @@ def export_and_publish(
     if summary_path is not None:
         Path(summary_path).parent.mkdir(parents=True, exist_ok=True)
         Path(summary_path).write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
-    return RunResult(decision.publish, summary, snapshot)
+    return RunResult(written, summary, snapshot)
 
 
 def run(
