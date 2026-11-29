@@ -6,7 +6,8 @@ name: Monthly ingestion and publish
 # All state lives in the "data-store" release, shared by every run (ADR-0002):
 # - region-N.sqlite: the canonical store of region N, keeping every Report ever seen;
 # - summary-region-N.json: the latest collection summary of region N;
-# - snapshot.json: the last published snapshot, to compare the next one against.
+# - snapshot.json: the last published snapshot, to compare the next one against;
+# - geography-es-*: reference geography, reused for 90 days (.github/actions/geography).
 # A run may collect only some regions; publishing always judges all 19 by their latest
 # summary, whichever run wrote it.
 
@@ -19,6 +20,10 @@ on:
         description: "SINAC regions to collect: 'all', or numbers and ranges such as '1-6' or '1,2,9'"
         type: string
         default: all
+      refresh_geography:
+        description: "Download reference geography again instead of reusing the cached copy (refreshed every 90 days anyway)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write # read and update the data-store release
@@ -154,9 +159,10 @@ jobs:
             exit 1
           fi
       - name: Reference geography (INE entities, OpenStreetMap ref:ine)
-        run: |
-          coffee-water geography --out work/geography/es
-          cp geography/es/overrides.yaml work/geography/es/
+        uses: ./.github/actions/geography
+        with:
+          release: ${{ env.STORE_RELEASE }}
+          refresh: ${{ inputs.refresh_geography || false }}
       - name: Export
         id: export
         run: |

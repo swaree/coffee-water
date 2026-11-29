@@ -65,6 +65,11 @@ npx playwright install chromium && npm test       # Seam 2, against tests/fixtur
 - To collect only some regions, use "Run workflow" with `regions`, for example `1-6` or
   `1,2,9` (`gh workflow run ingest.yml -f regions=1-6`). Publishing always judges all 19
   regions by their latest summary, so runs over different regions add up to one ingestion.
+- `.github/workflows/preview.yml` deploys the site from the stores as they stand, with a
+  banner saying the data is incomplete. It sends no request to any Source.
+- Reference geography (INE entities, OpenStreetMap `ref:ine`) takes about 20 minutes to
+  download, so `.github/actions/geography` caches it in the `data-store` release and reuses
+  it for 90 days; tick `refresh_geography` on "Run workflow" to download it again sooner.
 
 ## Data and attribution
 

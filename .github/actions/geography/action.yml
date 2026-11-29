@@ -1,0 +1,53 @@
+name: Reference geography
+description: >-
+  Puts Spain's reference geography (INE population entities and OpenStreetMap places
+  tagged ref:ine) in work/geography/es. It reuses the copy cached in the data-store release
+  while it is fresh, and otherwise downloads it again (about 20 minutes) and refreshes the
+  cache. The manual overrides always come from the repository.
+
+inputs:
+  release:
+    description: Release that holds the cache
+    required: true
+  max-age-days:
+    description: Download again when the cached copy is older than this
+    default: "90"
+  refresh:
+    description: '"true" to download again whatever the age of the cache'
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        RELEASE: ${{ inputs.release }}
+        MAX_AGE_DAYS: ${{ inputs.max-age-days }}
+        REFRESH: ${{ inputs.refresh }}
+      run: |
+        set -euo pipefail
+        out=work/geography/es
+        cache=work/geography-cache
+        mkdir -p "$out" "$cache"
+        fresh=false
+        if [ "$REFRESH" != "true" ] && gh release download "$RELEASE" -p "geography-es-*" -D "$cache" --clobber 2>/dev/null \
+           && [ -f "$cache/geography-es-units.csv" ] && [ -f "$cache/geography-es-places.csv" ] && [ -f "$cache/geography-es-meta.json" ]; then
+          fetched_at=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["fetched_at"])' "$cache/geography-es-meta.json")
+          age_days=$(( ( $(date -u +%s) - $(date -u -d "$fetched_at" +%s) ) / 86400 ))
+          echo "Cached reference geography from $fetched_at ($age_days days old, refreshed after $MAX_AGE_DAYS)."
+          [ "$age_days" -le "$MAX_AGE_DAYS" ] && fresh=true
+        fi
+        if [ "$fresh" = true ]; then
+          cp "$cache/geography-es-units.csv" "$out/units.csv"
+          cp "$cache/geography-es-places.csv" "$out/places.csv"
+        else
+          echo "Downloading reference geography from INE and OpenStreetMap."
+          coffee-water geography --out "$out"
+          cp "$out/units.csv" "$cache/geography-es-units.csv"
+          cp "$out/places.csv" "$cache/geography-es-places.csv"
+          printf '{"fetched_at": "%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$cache/geography-es-meta.json"
+          gh release upload "$RELEASE" "$cache/geography-es-units.csv" "$cache/geography-es-places.csv" \
+            "$cache/geography-es-meta.json" --clobber
+        fi
+        cp geography/es/overrides.yaml "$out/"
+        echo "$(($(wc -l < "$out/units.csv") - 1)) INE units, $(($(wc -l < "$out/places.csv") - 1)) OpenStreetMap places."

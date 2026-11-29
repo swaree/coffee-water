@@ -2,15 +2,21 @@ name: Preview site from the current store
 
 # Builds and deploys the site from whatever the region stores in the "data-store" release
 # hold right now, even if the collection is still partial, with a banner saying so. It
-# sends no request to any Source and leaves the release untouched (in particular the
-# published snapshot that real publishing compares against), so it can run while an
-# ingestion run is collecting. The next real publish replaces this preview.
+# sends no request to any Source and never touches the stores or the published snapshot
+# that real publishing compares against (it only reads and fills the reference geography
+# cache), so it can run while an ingestion run is collecting. The next real publish
+# replaces this preview.
 
 on:
   workflow_dispatch:
+    inputs:
+      refresh_geography:
+        description: "Download reference geography again instead of reusing the cached copy (refreshed every 90 days anyway)"
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write # only to cache reference geography in the release
   pages: write
   id-token: write
 
@@ -48,9 +54,10 @@ jobs:
           gh release download "$STORE_RELEASE" -p "summary-region-*.json" -D work/summary || echo "no summaries yet"
           ls -la work/store work/summary
       - name: Reference geography (INE entities, OpenStreetMap ref:ine)
-        run: |
-          coffee-water geography --out work/geography/es
-          cp geography/es/overrides.yaml work/geography/es/
+        uses: ./.github/actions/geography
+        with:
+          release: ${{ env.STORE_RELEASE }}
+          refresh: ${{ inputs.refresh_geography || false }}
       - name: Export a preview
         run: |
           args=()
