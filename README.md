@@ -69,5 +69,5 @@ npx playwright install chromium && npm test       # Seam 2, against tests/fixtur
 ## Data and attribution
 
 Fuente: SINAC – Ministerio de Sanidad. Locality positions © OpenStreetMap contributors
-(ODbL). Municipal boundaries © Instituto Geográfico Nacional (CC BY 4.0), via es-atlas.
+(ODbL). Municipal boundaries © Instituto Geográfico Nacional (CC BY 4.0), via [martgnz/es-atlas](https://github.com/martgnz/es-atlas).
 This project is not affiliated with any Source.
