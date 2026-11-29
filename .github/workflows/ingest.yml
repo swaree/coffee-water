@@ -166,6 +166,7 @@ jobs:
       - name: Export
         id: export
         run: |
+          shopt -s nullglob # a folder with no summaries yet gives no arguments, not a literal '*.json'
           args=()
           for s in work/store/*.sqlite; do args+=(--store "$s"); done
           for s in work/summary/*.json; do args+=(--collection-summary "$s"); done
