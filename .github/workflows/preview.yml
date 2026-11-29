@@ -19,6 +19,7 @@ permissions:
   contents: write # only to cache reference geography in the release
   pages: write
   id-token: write
+  actions: read # deploy-pages lists the run's artifacts; private repositories need this
 
 concurrency:
   group: pages-preview
