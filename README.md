@@ -66,6 +66,9 @@ npx playwright install chromium && npm test       # Seam 2, against tests/fixtur
   `1,2,9` (`gh workflow run ingest.yml -f regions=1-6`). Publishing always judges all 19
   regions by their latest summary, so runs over different regions add up to one ingestion.
   `regions=none` collects nothing and only exports and publishes what is already stored.
+- Regions too big for one job (Andalucía, Castilla y León) are collected province by
+  province; `.github/scripts/collection_units.py` lists them. The CLI takes the same scope:
+  `coffee-water collect --region 1 --province 04 ...`.
 - `.github/workflows/preview.yml` deploys the site from the stores as they stand, with a
   banner saying the data is incomplete. It sends no request to any Source.
 - Reference geography (INE entities, OpenStreetMap `ref:ine`) takes about 20 minutes to

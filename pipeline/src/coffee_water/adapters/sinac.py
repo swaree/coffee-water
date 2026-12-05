@@ -131,6 +131,7 @@ class Scope:
     """Restricts a run to part of SINAC. None means everything."""
 
     regions: frozenset[str] | None = None  # SINAC codComunidad values
+    provinces: frozenset[str] | None = None  # INE province codes ("04"), for regions too big for one job
     municipalities: frozenset[str] | None = None  # INE municipality codes
     networks: frozenset[str] | None = None  # SINAC idRed values
 
@@ -204,6 +205,9 @@ class SinacAdapter:
                 self.incomplete = True
                 continue
             for province, _ in provinces:
+                # SINAC drops the leading zero of INE province codes ("4" for Almería).
+                if self._scope.provinces is not None and province.zfill(2) not in self._scope.provinces:
+                    continue
                 try:
                     municipalities = self._options("cargarComboMunicipiosAction.do", province)
                 except FetchError as error:

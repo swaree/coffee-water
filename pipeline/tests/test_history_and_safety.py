@@ -205,3 +205,12 @@ def test_a_partial_collection_can_be_exported_as_a_labelled_preview(run_pipeline
     assert "partial" in preview.summary["publish_decision"]
     written = json.loads((tmp_path / "preview" / "snapshot.json").read_text(encoding="utf-8"))
     assert "es-sinac:3304" in [n["id"] for n in written["networks"]]
+
+
+def test_a_collection_can_be_limited_to_one_province(run_pipeline):
+    # Regions too big for one job are collected province by province. Valencia (INE 46) only:
+    # the recorded Barcelona, Alicante and Castellón lists are walked past, not collected.
+    valencia = replace(SCOPE, provinces=frozenset({"46"}))
+    run = run_pipeline(adapters=[SinacAdapter(FixtureFetcher(SINAC_FIXTURES), valencia, clock=lambda: NOW)])
+    municipalities = {n["municipality"]["code"] for n in run.snapshot["networks"]}
+    assert municipalities == {"46250", "46220"}

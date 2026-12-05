@@ -25,6 +25,7 @@ from .store import Store
 def _scope(args: argparse.Namespace) -> Scope:
     return Scope(
         regions=frozenset(args.region) if args.region else None,
+        provinces=frozenset(p.zfill(2) for p in args.province) if args.province else None,
         municipalities=frozenset(args.municipality) if args.municipality else None,
         networks=frozenset(args.network) if args.network else None,
     )
@@ -77,6 +78,7 @@ def main(argv: list[str] | None = None) -> int:
 
     for scoped in (c, r):
         scoped.add_argument("--region", action="append", help="SINAC region (codComunidad)")
+        scoped.add_argument("--province", action="append", help="INE province code, e.g. 04 (within --region)")
         scoped.add_argument("--municipality", action="append", help="INE municipality code")
         scoped.add_argument("--network", action="append", help="SINAC network id (idRed)")
 

@@ -5,10 +5,12 @@ name: Monthly ingestion and publish
 #
 # All state lives in the "data-store" release, shared by every run (ADR-0002):
 # - region-N.sqlite: the canonical store of region N, keeping every Report ever seen;
-# - summary-region-N.json: the latest collection summary of region N;
+# - summary-region-<unit>.json: the latest collection summary of each collection unit: a
+#   region, or a province ("1-04") of a region too big for one job
+#   (.github/scripts/collection_units.py);
 # - snapshot.json: the last published snapshot, to compare the next one against;
 # - geography-es-*: reference geography, reused for 90 days (.github/actions/geography).
-# A run may collect only some regions; publishing always judges all 19 by their latest
+# A run may collect only some regions; publishing always judges every unit by its latest
 # summary, whichever run wrote it.
 
 on:
@@ -37,54 +39,41 @@ concurrency:
 
 env:
   STORE_RELEASE: data-store
-  REGION_COUNT: 19
 
 jobs:
   plan:
-    name: Choose regions
+    name: Choose what to collect
     runs-on: ubuntu-latest
     outputs:
-      regions: ${{ steps.plan.outputs.regions }}
+      units: ${{ steps.plan.outputs.units }}
     steps:
+      - uses: actions/checkout@v5
       - id: plan
+        # One unit per region, or per province for regions too big for one job
+        # (.github/scripts/collection_units.py).
+        run: |
+          python3 .github/scripts/collection_units.py plan "$SPEC" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
         env:
           SPEC: ${{ inputs.regions || 'all' }}
-        run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os
-          spec = os.environ["SPEC"].strip().lower()
-          count = int(os.environ["REGION_COUNT"])
-          chosen = set()
-          if spec == "none":  # publish only: export what the release already holds
-              print("regions=[]")
-              raise SystemExit(0)
-          if spec in ("", "all"):
-              chosen = set(range(1, count + 1))
-          else:
-              for part in spec.replace(" ", "").split(","):
-                  lo, _, hi = part.partition("-")
-                  chosen.update(range(int(lo), int(hi or lo) + 1))
-          if not chosen or not chosen <= set(range(1, count + 1)):
-              raise SystemExit(f"regions must be between 1 and {count}: {spec!r}")
-          print("regions=" + json.dumps([str(r) for r in sorted(chosen)]))
-          PY
-          cat "$GITHUB_OUTPUT"
 
   collect:
-    name: Collect region ${{ matrix.region }}
+    name: Collect ${{ matrix.unit.name }}
     needs: plan
-    if: needs.plan.outputs.regions != '[]'
+    if: needs.plan.outputs.units != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 1 # one region at a time: about one request per second to SINAC overall
+      # One unit at a time: about one request per second to SINAC overall, and never two
+      # jobs writing the same region store.
+      max-parallel: 1
       matrix:
-        region: ${{ fromJSON(needs.plan.outputs.regions) }}
+        unit: ${{ fromJSON(needs.plan.outputs.units) }}
     env:
       GH_TOKEN: ${{ github.token }}
-      STORE_FILE: work/store/region-${{ matrix.region }}.sqlite
-      SUMMARY_FILE: work/summary/summary-region-${{ matrix.region }}.json
+      STORE_FILE: work/store/region-${{ matrix.unit.region }}.sqlite
+      SUMMARY_FILE: work/summary/summary-region-${{ matrix.unit.id }}.json
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -99,14 +88,15 @@ jobs:
       - name: Download this region's store
         run: |
           mkdir -p work/store work/summary
-          gh release download "$STORE_RELEASE" -p "region-${{ matrix.region }}.sqlite" -D work/store || echo "no store yet for this region"
+          gh release download "$STORE_RELEASE" -p "region-${{ matrix.unit.region }}.sqlite" -D work/store || echo "no store yet for this region"
       - name: Collect
         # The deadline stops a long first run cleanly; the next run resumes, since Reports
         # already stored are skipped.
         run: >
-          coffee-water collect --region "${{ matrix.region }}"
+          coffee-water collect --region "${{ matrix.unit.region }}"
+          ${{ matrix.unit.province && format('--province {0}', matrix.unit.province) || '' }}
           --store "$STORE_FILE" --summary "$SUMMARY_FILE" --deadline 19000
-      - name: Save this region's store and summary
+      - name: Save the region's store and this unit's summary
         if: always()
         run: |
           if [ -f "$STORE_FILE" ]; then gh release upload "$STORE_RELEASE" "$STORE_FILE" --clobber; fi
@@ -114,13 +104,13 @@ jobs:
             gh release upload "$STORE_RELEASE" "$SUMMARY_FILE" --clobber
           else
             # The job died before writing a summary: drop the old one, so publishing treats
-            # this region as not collected until a later run finishes it.
-            gh release delete-asset "$STORE_RELEASE" "summary-region-${{ matrix.region }}.json" --yes || true
+            # this unit as not collected until a later run finishes it.
+            gh release delete-asset "$STORE_RELEASE" "summary-region-${{ matrix.unit.id }}.json" --yes || true
           fi
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: summary-${{ matrix.region }}
+          name: summary-${{ matrix.unit.id }}
           path: work/summary/
           retention-days: 90
 
@@ -150,16 +140,22 @@ jobs:
           gh release download "$STORE_RELEASE" -p "region-*.sqlite" -D work/store
           gh release download "$STORE_RELEASE" -p "summary-region-*.json" -D work/summary || echo "no summaries yet"
           gh release download "$STORE_RELEASE" -p "snapshot.json" -D work/published || echo "nothing published yet"
-      - name: Stop unless every region has a summary
-        # A region never collected, or whose last job died, has no summary: the collection
-        # is then partial and nothing is published.
+      - name: Stop unless every collection unit has a summary
+        # A unit never collected, or whose last job died, has no summary: the collection is
+        # then partial and nothing is published. Only the current units' summaries count
+        # (an old whole-region summary of a region now split by province is ignored).
         run: |
           missing=""
-          for r in $(seq 1 "$REGION_COUNT"); do
-            [ -f "work/summary/summary-region-$r.json" ] || missing="$missing $r"
+          mkdir -p work/summary-current
+          for unit in $(python3 .github/scripts/collection_units.py expected); do
+            if [ -f "work/summary/summary-region-$unit.json" ]; then
+              cp "work/summary/summary-region-$unit.json" work/summary-current/
+            else
+              missing="$missing $unit"
+            fi
           done
           if [ -n "$missing" ]; then
-            echo "::error::No summary for region(s)$missing: the collection is partial, nothing is published. Run the workflow again with those regions."
+            echo "::error::No summary for unit(s)$missing (region, or region-province): the collection is partial, nothing is published. Run the workflow again with those regions."
             exit 1
           fi
       - name: Reference geography (INE entities, OpenStreetMap ref:ine)
@@ -173,7 +169,7 @@ jobs:
           shopt -s nullglob # a folder with no summaries yet gives no arguments, not a literal '*.json'
           args=()
           for s in work/store/*.sqlite; do args+=(--store "$s"); done
-          for s in work/summary/*.json; do args+=(--collection-summary "$s"); done
+          for s in work/summary-current/*.json; do args+=(--collection-summary "$s"); done
           set +e
           coffee-water export "${args[@]}" --targets targets --geography work/geography \
             --out work/published --summary work/run-summary.json
