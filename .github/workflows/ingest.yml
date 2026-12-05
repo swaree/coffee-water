@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       regions:
-        description: "SINAC regions to collect: 'all', or numbers and ranges such as '1-6' or '1,2,9'"
+        description: "SINAC regions to collect: 'all', numbers and ranges such as '1-6' or '1,2,9', or 'none' to only export and publish what is stored"
         type: string
         default: all
       refresh_geography:
@@ -55,6 +55,9 @@ jobs:
           spec = os.environ["SPEC"].strip().lower()
           count = int(os.environ["REGION_COUNT"])
           chosen = set()
+          if spec == "none":  # publish only: export what the release already holds
+              print("regions=[]")
+              raise SystemExit(0)
           if spec in ("", "all"):
               chosen = set(range(1, count + 1))
           else:
@@ -70,6 +73,7 @@ jobs:
   collect:
     name: Collect region ${{ matrix.region }}
     needs: plan
+    if: needs.plan.outputs.regions != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -122,8 +126,10 @@ jobs:
 
   publish:
     name: Export and publish
-    needs: collect
-    if: always() && needs.collect.result != 'skipped'
+    needs: [plan, collect]
+    # Runs after any collection outcome (the summaries decide), or alone with regions=none;
+    # not when the region choice failed or the run was cancelled.
+    if: always() && needs.plan.result == 'success' && needs.collect.result != 'cancelled'
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
